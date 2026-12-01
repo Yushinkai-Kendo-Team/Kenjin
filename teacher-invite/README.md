@@ -35,6 +35,7 @@ Khi nối Google Sheets, máy chủ lưu tên dưới dạng văn bản và dùn
 - Ảnh CLB có chú thích và nguồn ngay dưới ảnh trong album.
 - Cùng một góc máy được dựng thành bốn nền theo mùa bằng ImageGen, với WebP riêng cho máy tính và điện thoại. Các ảnh nằm trong `dist/assets/season-*.webp`. Nền mùa kế tiếp được tải trước trong lúc cảnh hiện tại hiển thị. Lớp ánh sáng và hạt thời tiết chuyển cùng nền.
 - Ảnh lá, nụ, hoa hé và hoa nở được tạo bằng ImageGen. `python tools/render_bloom.py` (Pillow, NumPy, SciPy) dựng 36 khung chuyển động từ các tư thế gốc và xuất hai tệp WebP cho PC và điện thoại.
+- `python tools/render_iris_weather.py` (Pillow) vẽ giọt nước và tuyết bám trên nụ, lá và cành thành một tệp WebP. Màu ánh sáng và lớp bám đi theo mùa hiện tại khi mở thiệp.
 
 ## Tham khảo hiệu ứng
 

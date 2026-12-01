@@ -85,18 +85,18 @@ export function initSeasons(forest, motion) {
     });
   });
 
+  function pause() {
+    stopped = true;
+    request++;
+    clearTimeout(cycleTimer);
+    weather.run(false);
+  }
+
   return {
-    bloom() {
-      stopped = true;
-      weather.run(false);
-      return change('spring');
-    },
+    pause,
     stop() {
-      stopped = true;
-      request++;
-      clearTimeout(cycleTimer);
+      pause();
       clearTimeout(fadeTimer);
-      weather.run(false);
       document.removeEventListener('visibilitychange', updateMotion);
       motion.removeEventListener('change', updateMotion);
     },

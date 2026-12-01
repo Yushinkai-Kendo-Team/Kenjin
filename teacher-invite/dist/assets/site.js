@@ -1,5 +1,5 @@
 import { invitation, photos, rsvpEndpoint } from './content.js';
-import { initSeasons } from './seasons.js?v=5';
+import { initSeasons } from './seasons.js?v=6';
 import { initBloom } from './bloom.js?v=4';
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,14 +25,14 @@ flower.addEventListener('click', async () => {
   }
 
   forest.classList.add('is-opening');
-  const [, animation] = await Promise.allSettled([seasons.bloom(), playBloom()]);
+  seasons.pause();
+  const hasFrames = await playBloom().catch(() => false);
   if (motion.matches) {
     card.hidden = false;
     showCard();
     return;
   }
 
-  const hasFrames = animation.status === 'fulfilled' && animation.value;
   if (!hasFrames) {
     const still = flower.querySelector('.iris-bloom');
     still.loading = 'eager';
