@@ -213,6 +213,14 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   justify-items: center;
   font-family: var(--serif);
   padding: clamp(.85rem, 1.8vw, 2.5rem) clamp(.7rem, 1.65vw, 2.1rem);
+  background: #dbcec6;
+}
+.invite-shell::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: -3%;
+  pointer-events: none;
   background:
     radial-gradient(ellipse at 29% 4%, #f9eee04d, transparent 64%),
     linear-gradient(145deg, #bba7be6b, #947c9a85),
@@ -234,18 +242,25 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
     url('./paper-grain.png') 0 0 / 288px repeat,
     url('./handbook-paper.webp') center / cover no-repeat #eee7dc;
   position: relative;
+  isolation: isolate;
   width: min(100%, 1560px);
   display: grid;
   grid-template-columns: minmax(0, .81fr) minmax(0, 1.19fr);
   border: 1px solid #9e88754d;
   border-radius: 4px;
-  box-shadow:
-    0 1px #e5d7c6, 0 2px #cabaad, 0 3px #a68f8059,
-    0 5px 9px #58433829, 0 22px 42px -9px #4d354e52;
+  box-shadow: 0 16px 34px -10px #4d354e45;
   overflow: hidden;
-  background: var(--card-paper);
+  background: #eee7dc;
   transform-origin: 41% center;
 }
+.fold-card::after, .letter-pane::after, .photo-pane::after {
+  position: absolute;
+  z-index: -2;
+  inset: -3%;
+  background: var(--card-paper);
+  pointer-events: none;
+}
+.fold-card::after { content: ''; }
 .is-revealing .fold-card { animation: fold-reveal 850ms cubic-bezier(.19, .76, .23, 1) both; }
 @keyframes fold-reveal {
   0% { opacity: 0; transform: perspective(1500px) translateY(32px) scale(.94) rotateY(-13deg); }
@@ -254,7 +269,6 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 .letter-pane, .photo-pane {
   position: relative;
   isolation: isolate;
-  box-shadow: inset 0 1px #fffdf47d;
 }
 .letter-pane {
   min-width: 0;
@@ -458,13 +472,15 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
     background: none;
     box-shadow: none;
   }
+  .fold-card::after { content: none; }
   .letter-pane, .photo-pane {
     overflow: hidden;
     border: 1px solid #9e88754d;
     border-radius: 4px;
-    background: var(--card-paper);
-    box-shadow: inset 0 1px #fffdf47d, 0 1px #dccdbf, 0 3px 7px #4d354e26;
+    background: #eee7dc;
+    box-shadow: 0 3px 8px #4d354e26;
   }
+  .letter-pane::after, .photo-pane::after { content: ''; }
   .letter-logo { width: 106px; margin-bottom: 1.15rem; }
   .letter-pane h1 { font-size: clamp(2.04rem, 7.8vw, 2.68rem); }
   .photo-pane h2 { font-size: clamp(2rem, 7.5vw, 3.05rem); }
