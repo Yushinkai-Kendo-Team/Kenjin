@@ -473,6 +473,11 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   .fold-card { grid-template-columns: minmax(0, .89fr) minmax(0, 1.11fr); }
 }
 
+@media (min-width: 651px) {
+  .forest-copy { container-type: inline-size; }
+  .forest-copy h1 { font-size: min(clamp(2.4rem, 5.15vw, 5rem), 12.1cqi); }
+}
+
 @media (min-width: 651px) and (max-width: 880px) {
   .fold-card { min-height: min(850px, 92svh); }
 }
@@ -554,7 +559,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 
 @media (max-height: 550px) and (min-width: 651px) {
   .forest-shell { padding-block: 4.25rem 1.25rem; }
-  .forest-copy h1 { font-size: min(5.15vw, 4.4rem); }
+  .forest-copy h1 { font-size: min(5.15vw, 4.4rem, 12.1cqi); }
 }
 
 @media (prefers-reduced-motion: reduce) {
