@@ -1,5 +1,6 @@
 import { invitation, photos, rsvpEndpoint } from './content.js';
 import { initSeasons } from './seasons.js';
+import { initBloom } from './bloom.js';
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const forest = document.querySelector('.forest');
@@ -7,6 +8,7 @@ const flower = document.querySelector('.forest-open');
 const card = document.getElementById('thiep');
 const cardTitle = document.getElementById('invite-title');
 const seasons = initSeasons(forest, motion);
+const playBloom = initBloom(flower, motion);
 
 function showCard() {
   seasons.stop();
@@ -22,9 +24,16 @@ flower.addEventListener('click', async () => {
     return;
   }
 
-  const frames = [...flower.querySelectorAll('.iris-bud, .iris-mid, .iris-bloom')];
-  await Promise.allSettled([seasons.bloom(), ...frames.map(frame => frame.decode())]);
   forest.classList.add('is-opening');
+  const [, animation] = await Promise.allSettled([seasons.bloom(), playBloom()]);
+  if (motion.matches) {
+    card.hidden = false;
+    showCard();
+    return;
+  }
+
+  const hasFrames = animation.status === 'fulfilled' && animation.value;
+  if (!hasFrames) forest.classList.add('is-bloom-fallback');
   window.setTimeout(() => {
     card.classList.add('is-revealing');
     card.hidden = false;
@@ -33,7 +42,7 @@ flower.addEventListener('click', async () => {
       showCard();
       card.classList.remove('is-revealing');
     }, 820);
-  }, 1370);
+  }, hasFrames ? 160 : 520);
 });
 
 function normalizeName(value) {

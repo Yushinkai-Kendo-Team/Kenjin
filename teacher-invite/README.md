@@ -34,7 +34,7 @@ Khi nối Google Sheets, máy chủ lưu tên dưới dạng văn bản và dùn
 - Logo chữ, dấu tròn, nền giấy, nét cọ và hoa diên vỹ ở mép thiệp lấy từ tài nguyên của [Cẩm nang Yushinkai trên Canva](https://www.canva.com/design/DAHX0XFM1vw/NpxONwsVpzU8CtqMPRo4jQ/edit). Favicon dùng dấu tròn trên nền tím mận.
 - Ảnh CLB có chú thích và nguồn ngay dưới ảnh trong album.
 - Cùng một góc máy được dựng thành bốn nền theo mùa bằng ImageGen, với WebP riêng cho máy tính và điện thoại. Các ảnh nằm trong `dist/assets/season-*.webp`. Nền các mùa sau được nạp khi cần. Lớp ánh sáng và hạt thời tiết chuyển cùng nền.
-- Các khung lá, nụ và hoa nở được tạo bằng ImageGen, nằm trong `dist/assets/iris-{leaves,bud,opening,bloom}.webp`.
+- Ảnh lá, nụ, hoa hé và hoa nở được tạo bằng ImageGen. `python tools/render_bloom.py` (Pillow, NumPy, SciPy) dựng 36 khung chuyển động từ các tư thế gốc và xuất hai tệp WebP cho PC và điện thoại.
 
 ## Tham khảo hiệu ứng
 

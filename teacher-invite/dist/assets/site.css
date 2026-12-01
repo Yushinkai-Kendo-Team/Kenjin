@@ -153,14 +153,14 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   max-width: 58svh;
   aspect-ratio: 1;
 }
-.iris img {
+.iris img, .iris-flower, .iris-frames {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  object-fit: contain;
-  transform-origin: 50% 52%;
+}
+.iris img { object-fit: contain; }
+.iris-flower {
   filter: var(--flower-light, brightness(1) saturate(1)) drop-shadow(0 12px 18px #1612165c);
   transition: filter 840ms ease-in-out;
 }
@@ -174,7 +174,9 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 .forest[data-season="summer"] { --flower-light: brightness(.86) saturate(.83); --leaf-light: brightness(.65) saturate(.75); }
 .forest[data-season="autumn"] { --flower-light: sepia(.18) saturate(.92); --leaf-light: sepia(.33) brightness(.74) saturate(.82); }
 .forest[data-season="winter"] { --flower-light: brightness(.92) saturate(.65); --leaf-light: brightness(.86) saturate(.45); }
-.iris .iris-bud { opacity: 1; }
+.iris-bloom { opacity: 0; }
+.is-bloom-fallback .iris-bud { opacity: 0; transition: opacity 420ms ease; }
+.is-bloom-fallback .iris-bloom { opacity: 1; transition: opacity 520ms ease; }
 .forest-open:hover .forest-halo, .forest-open:focus-visible .forest-halo { opacity: 1; }
 .forest-open-label {
   z-index: 1;
@@ -192,30 +194,10 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   white-space: nowrap;
 }
 .forest-open-label span { width: 7px; height: 7px; border: 1px solid #f4c7f7; transform: rotate(45deg); background: var(--weather-accent); }
-.forest.is-opening .iris-bud { animation: iris-bud 520ms ease-out both; }
-.forest.is-opening .iris-mid { animation: iris-mid 940ms ease-in-out both; }
-.forest.is-opening .iris-bloom { animation: iris-bloom 1060ms cubic-bezier(.27, .54, .36, 1) both; }
 .forest.is-opening .forest-halo { opacity: 1; }
 .forest.is-opening .forest-open-label { opacity: 0; transition: opacity 220ms ease; }
 .forest.is-leaving { pointer-events: none; animation: forest-exit 780ms cubic-bezier(.32, .07, .31, 1) both; }
 
-@keyframes iris-bud {
-  0%, 18% { opacity: 1; transform: scale(1); }
-  48% { opacity: .9; transform: scale(1.09); }
-  100% { opacity: 0; transform: scale(1.22); }
-}
-@keyframes iris-mid {
-  0%, 20% { opacity: 0; transform: scale(.68); }
-  47% { opacity: 1; transform: scale(.96); }
-  63% { opacity: .9; transform: scale(1.06); }
-  100% { opacity: 0; transform: scale(1.14); }
-}
-@keyframes iris-bloom {
-  0%, 43% { opacity: 0; transform: scale(.56); }
-  73% { opacity: 1; transform: scale(.95); }
-  91% { opacity: 1; transform: scale(1.02); }
-  100% { opacity: 1; transform: scale(1); }
-}
 @keyframes forest-exit {
   0% { opacity: 1; transform: scale(1); }
   100% { opacity: 0; transform: scale(1.035); }
@@ -504,5 +486,5 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .iris img, .forest, .forest-halo, .fold-card, .season-plate, .season-light span { animation: none !important; transition: none !important; }
+  .iris img, .iris-flower, .forest, .forest-halo, .fold-card, .season-plate, .season-light span { animation: none !important; transition: none !important; }
 }

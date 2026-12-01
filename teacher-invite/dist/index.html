@@ -7,8 +7,8 @@
   <meta name="description" content="Thiệp mời tham dự buổi tập của Yushinkai Kendo Team.">
   <title>Yushinkai</title>
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="/assets/site.css">
-  <script type="module" src="/assets/site.js?v=2"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=3">
+  <script type="module" src="/assets/site.js?v=3"></script>
   <noscript><style>.forest { display: none } #thiep[hidden] { display: block !important } .rsvp, .photo-controls { display: none !important }</style></noscript>
 </head>
 <body>
@@ -43,9 +43,11 @@
         <span class="forest-halo" aria-hidden="true"></span>
         <span class="iris" aria-hidden="true">
           <img class="iris-leaves" src="/assets/iris-leaves.webp" width="520" height="347" alt="">
-          <img class="iris-bud" src="/assets/iris-bud.webp" width="456" height="456" alt="">
-          <img class="iris-mid" src="/assets/iris-opening.webp" width="456" height="456" alt="">
-          <img class="iris-bloom" src="/assets/iris-bloom.webp" width="456" height="456" alt="">
+          <span class="iris-flower">
+            <img class="iris-bud" src="/assets/iris-bud.webp" width="456" height="456" alt="">
+            <img class="iris-bloom" src="/assets/iris-bloom.webp" width="456" height="456" alt="" fetchpriority="low">
+            <canvas class="iris-frames" hidden></canvas>
+          </span>
         </span>
         <span class="forest-open-label" lang="en"><span aria-hidden="true"></span> Touch to bankai</span>
       </button>
