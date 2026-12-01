@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26322b">
+  <meta name="description" content="Thiệp mời tham dự buổi tập của Yushinkai Kendo Team.">
+  <title>Yushinkai</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="module" src="/assets/site.js?v=2"></script>
+  <noscript><style>.forest { display: none } #thiep[hidden] { display: block !important } .rsvp, .photo-controls { display: none !important }</style></noscript>
+</head>
+<body>
+  <section class="forest" id="mo-dau" data-season="spring" aria-labelledby="forest-title">
+    <div class="forest-backdrop" aria-hidden="true">
+      <picture class="season-plate is-active" data-plate="spring">
+        <source media="(max-width: 650px)" srcset="/assets/season-spring-mobile.webp">
+        <img src="/assets/season-spring.webp" alt="" width="1350" height="900" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="season-light" aria-hidden="true">
+      <span data-light="spring"></span><span data-light="summer"></span>
+      <span data-light="autumn"></span><span data-light="winter"></span>
+    </div>
+    <canvas class="season-weather" aria-hidden="true"></canvas>
+    <div class="forest-atmosphere" aria-hidden="true"></div>
+    <div class="forest-shell">
+      <div class="forest-brand">
+        <span class="forest-brand-mark" aria-hidden="true"></span>
+        <span>Yushinkai <small>Kendo Team</small></span>
+      </div>
+      <figure class="forest-copy">
+        <blockquote cite="https://dl.ndl.go.jp/pid/1071527/1/23">
+          <h1 id="forest-title">Nghìn ngày tập là rèn,<br><em>vạn ngày tập là luyện.</em></h1>
+          <p class="quote-japanese" lang="ja"><span>千日の稽古を鍛とし、</span><wbr><span>萬日の稽古を錬とす。</span></p>
+        </blockquote>
+        <figcaption class="quote-source">
+          <a href="https://dl.ndl.go.jp/pid/1071527/1/23" target="_blank" rel="noopener noreferrer"><span class="quote-author">Miyamoto Musashi</span><span class="quote-separator"> · </span><span class="quote-work"><cite>Ngũ luân thư</cite>, quyển Thủy · tr. 38</span></a>
+        </figcaption>
+      </figure>
+      <button class="forest-open" type="button" aria-controls="thiep" aria-label="Touch to bankai – Mở thiệp mời">
+        <span class="forest-halo" aria-hidden="true"></span>
+        <span class="iris" aria-hidden="true">
+          <img class="iris-leaves" src="/assets/iris-leaves.webp" width="520" height="347" alt="">
+          <img class="iris-bud" src="/assets/iris-bud.webp" width="456" height="456" alt="">
+          <img class="iris-mid" src="/assets/iris-opening.webp" width="456" height="456" alt="">
+          <img class="iris-bloom" src="/assets/iris-bloom.webp" width="456" height="456" alt="">
+        </span>
+        <span class="forest-open-label" lang="en"><span aria-hidden="true"></span> Touch to bankai</span>
+      </button>
+    </div>
+  </section>
+
+  <main class="invite-shell" id="thiep" hidden tabindex="-1">
+    <article class="fold-card" aria-labelledby="invite-title">
+      <section class="letter-pane">
+        <img class="letter-logo" src="/assets/yushinkai-logo.png" alt="Yushinkai Kendo Team" width="147" height="64" loading="lazy">
+        <h1 id="invite-title" tabindex="-1">Kính gửi các Thầy và các Senpai,</h1>
+        <div class="invite-copy">
+          <p>Chúng con cảm ơn các Thầy và các Senpai đã dành thời gian chỉ bảo và giúp đỡ Yushinkai trong những buổi tập vừa qua.</p>
+          <p>Kính chúc các Thầy và các Senpai luôn mạnh khỏe và có nhiều niềm vui khi tập Kendo.</p>
+          <p class="invite-request">Buổi tập sắp tới, chúng con xin kính mời các Thầy và các Senpai đến tập cùng Yushinkai.</p>
+        </div>
+        <dl class="event">
+          <div><dt>Thời gian</dt><dd id="gio-tap"><time datetime="2026-12-31">31/12/2026</time></dd></div>
+          <div>
+            <dt>Địa điểm</dt>
+            <dd id="noi-tap"><a href="https://www.bing.com/maps/search?v=2&amp;pc=FACEBK&amp;mid=8100&amp;name=S%E1%BB%91+8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+Hanoi%2C+Vietnam&amp;mkt=en-US&amp;FORM=FBKPL1&amp;style=r&amp;q=8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+H%C3%A0+N%E1%BB%99i%2C+Vi%E1%BB%87t+Nam&amp;cp=21.042124%7E105.846530&amp;lvl=16" target="_blank" rel="noopener noreferrer">Số 8 Nguyễn Trường Tộ, Ba Đình, Hanoi, Vietnam</a></dd>
+          </div>
+        </dl>
+        <form class="rsvp" id="rsvp">
+          <label for="ho-va-ten">Họ và tên</label>
+          <div class="rsvp-row">
+            <input type="text" id="ho-va-ten" name="name" required maxlength="64" autocomplete="name" placeholder="Nhập họ và tên">
+            <button type="submit">Tôi sẽ tham gia</button>
+          </div>
+          <p class="rsvp-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="photo-pane" aria-labelledby="photo-title">
+        <h2 id="photo-title">Kỷ niệm của Yushinkai</h2>
+        <div class="gallery" hidden>
+          <div class="photo-media">
+            <button class="photo-timeline" type="button" aria-label="Tự chuyển ảnh" aria-pressed="true">
+              <span class="photo-timeline-track" aria-hidden="true"><span class="photo-timeline-fill"></span></span>
+            </button>
+            <div class="photo-viewport" tabindex="0" role="region" aria-label="Ảnh của Yushinkai. Dùng phím mũi tên để chuyển ảnh.">
+              <div class="photo-track"></div>
+            </div>
+          </div>
+          <div class="photo-footer">
+            <div class="photo-caption"></div>
+            <div class="photo-controls" aria-label="Điều khiển ảnh">
+              <div class="photo-controls-row">
+                <button type="button" class="gallery-step previous" aria-label="Ảnh trước"></button>
+                <span class="photo-count"></span>
+                <button type="button" class="gallery-step next" aria-label="Ảnh tiếp"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="no-photos" hidden>CLB sẽ bổ sung ảnh tại đây.</p>
+        <noscript><figure class="static-photo"><img src="/assets/yushinkai-dojo.webp" alt="Hai kendoka mặc giáp đứng đối diện nhau trên sàn tập Yushinkai." width="854" height="480"><figcaption>Một buổi tập tại võ đường Yushinkai.</figcaption></figure></noscript>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
