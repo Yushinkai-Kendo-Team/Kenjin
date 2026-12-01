@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26322b">
+  <meta name="description" content="An invitation to practice with Yushinkai Kendo Team.">
+  <title>Yushinkai</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="preload" href="/assets/fonts/cormorant-intro-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cormorant-intro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=4">
+  <link rel="stylesheet" href="/assets/site.css?v=13">
+  <script type="module" src="/assets/site.js?v=8"></script>
+  <script type="application/json" id="invitation-copy">{"rsvp":{"confirmed":"Thank you for confirming your attendance.","local":"Your RSVP has been saved on this device.","missing":"Please enter your full name to confirm.","saving":"Saving your RSVP…","error":"Your RSVP could not be saved. Please try again."},"photos":{"/assets/yushinkai-dojo.webp":{"alt":"Two kendoka in armor face each other on the Yushinkai dojo floor.","title":"Practice at Yushinkai","caption":"Two kendoka face each other during practice at the dojo."},"/assets/yushinkai-match.webp":{"alt":"Competitors in the women’s team final between Yushinkai and Hanoi Kendo Club.","title":"On the competition floor","caption":"Yushinkai faced Hanoi Kendo Club in the women’s team final at the 2025 Vietnam Kendo Championship.","credit":"Vietnam Kendo Federation"},"/assets/yushinkai-team.webp":{"alt":"The Yushinkai women’s team on the podium with their silver medals.","title":"A moment for the whole team","caption":"The Yushinkai women’s team won silver at the 2025 Vietnam Kendo Championship."}}}</script>
+  <noscript><style>.rsvp, .photo-controls { display: none !important }</style></noscript>
+</head>
+<body>
+  <section class="forest" id="mo-dau" data-season="spring" aria-labelledby="forest-title">
+    <div class="forest-backdrop" aria-hidden="true">
+      <picture class="season-plate is-active" data-plate="spring">
+        <source media="(max-width: 650px)" srcset="/assets/season-spring-mobile.webp">
+        <img src="/assets/season-spring.webp" alt="" width="1350" height="900" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="season-light" aria-hidden="true">
+      <span data-light="spring"></span><span data-light="summer"></span>
+      <span data-light="autumn"></span><span data-light="winter"></span>
+    </div>
+    <canvas class="season-weather" aria-hidden="true"></canvas>
+    <div class="forest-atmosphere" aria-hidden="true"></div>
+    <div class="forest-shell">
+      <div class="forest-brand">
+        <span class="forest-brand-mark" aria-hidden="true"></span>
+        <span>Yushinkai <small>Kendo Team</small></span>
+      </div>
+      <details class="language-switch">
+          <summary aria-label="Change language · English"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#en"></use></svg></summary>
+          <ul>
+            <li><a href="/" lang="vi" hreflang="vi"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#vi"></use></svg><span>Tiếng Việt</span></a></li>
+            <li><a href="/en/" lang="en" hreflang="en" aria-current="page"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#en"></use></svg><span>English</span></a></li>
+            <li><a href="/ja/" lang="ja" hreflang="ja"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ja"></use></svg><span>日本語</span></a></li>
+            <li><a href="/ko/" lang="ko" hreflang="ko"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ko"></use></svg><span>한국어</span></a></li>
+          </ul>
+        </details>
+      <figure class="forest-copy">
+        <blockquote cite="https://dl.ndl.go.jp/pid/1071527/1/23">
+          <h1 id="forest-title">A thousand days to forge,<br><em>ten thousand to refine.</em></h1>
+          <p class="quote-japanese" lang="ja"><span>千日の稽古を鍛とし、</span><wbr><span>萬日の稽古を錬とす。</span></p>
+        </blockquote>
+        <figcaption class="quote-source">
+          <a href="https://dl.ndl.go.jp/pid/1071527/1/23" target="_blank" rel="noopener noreferrer"><span class="quote-author">Miyamoto Musashi</span><span class="quote-separator"> · </span><span class="quote-work"><cite>The Book of Five Rings</cite>, Water Scroll · p. 38</span></a>
+        </figcaption>
+      </figure>
+      <a class="forest-open" href="/en/join/" aria-controls="thiep" aria-label="Touch to bankai – Open the invitation">
+        <span class="forest-halo" aria-hidden="true"></span>
+        <span class="iris" aria-hidden="true">
+          <img class="iris-leaves" src="/assets/iris-leaves.webp" width="520" height="347" alt="">
+          <span class="iris-deposit iris-leaf-weather"></span>
+          <span class="iris-flower">
+            <img class="iris-bud" src="/assets/iris-bud.webp" width="456" height="456" alt="" fetchpriority="high">
+            <img class="iris-bloom" src="/assets/iris-bloom.webp" width="456" height="456" alt="" loading="lazy" hidden>
+            <canvas class="iris-frames" hidden></canvas>
+            <span class="iris-deposit iris-petal-weather"></span>
+          </span>
+        </span>
+        <span class="forest-open-label" lang="en"><span aria-hidden="true"></span> Touch to bankai</span>
+      </a>
+    </div>
+  </section>
+
+  <main class="invite-shell" id="thiep" hidden tabindex="-1">
+    <article class="fold-card" aria-labelledby="invite-title">
+      <section class="letter-pane">
+        <div class="letter-header">
+          <img class="letter-logo" src="/assets/yushinkai-logo.png?v=2" alt="Yushinkai Kendo Team" width="147" height="64" loading="lazy">
+          <details class="language-switch">
+          <summary aria-label="Change language · English"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#en"></use></svg></summary>
+          <ul>
+            <li><a href="/join/" lang="vi" hreflang="vi"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#vi"></use></svg><span>Tiếng Việt</span></a></li>
+            <li><a href="/en/join/" lang="en" hreflang="en" aria-current="page"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#en"></use></svg><span>English</span></a></li>
+            <li><a href="/ja/join/" lang="ja" hreflang="ja"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ja"></use></svg><span>日本語</span></a></li>
+            <li><a href="/ko/join/" lang="ko" hreflang="ko"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ko"></use></svg><span>한국어</span></a></li>
+          </ul>
+        </details>
+        </div>
+        <h1 id="invite-title" tabindex="-1">Dear Sensei and Senpai,</h1>
+        <div class="invite-copy">
+          <p>Thank you for taking the time to guide and support us at our recent Yushinkai practices.</p>
+          <p>We wish you good health and many more years of enjoying Kendo.</p>
+          <p class="invite-request">We would be delighted to have you join us for our next practice at Yushinkai.</p>
+        </div>
+        <dl class="event">
+          <div><dt>Date</dt><dd id="gio-tap"><time datetime="2026-12-31">31 December 2026</time></dd></div>
+          <div>
+            <dt>Location</dt>
+            <dd id="noi-tap"><a href="https://www.bing.com/maps/search?v=2&amp;pc=FACEBK&amp;mid=8100&amp;name=S%E1%BB%91+8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+Hanoi%2C+Vietnam&amp;mkt=en-US&amp;FORM=FBKPL1&amp;style=r&amp;q=8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+H%C3%A0+N%E1%BB%99i%2C+Vi%E1%BB%87t+Nam&amp;cp=21.042124%7E105.846530&amp;lvl=16" target="_blank" rel="noopener noreferrer">8 Nguyễn Trường Tộ Street, Ba Đình, Hanoi, Vietnam</a></dd>
+          </div>
+        </dl>
+        <form class="rsvp" id="rsvp">
+          <label for="ho-va-ten">Full name</label>
+          <div class="rsvp-row">
+            <input type="text" id="ho-va-ten" name="name" required maxlength="64" autocomplete="name" placeholder="Enter your full name">
+            <button type="submit">I’ll attend</button>
+          </div>
+          <p class="rsvp-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="photo-pane" aria-labelledby="photo-title">
+        <h2 id="photo-title">Yushinkai memories</h2>
+        <div class="gallery" hidden>
+          <div class="photo-media">
+            <button class="photo-timeline" type="button" aria-label="Auto-advance photos" aria-pressed="true">
+              <span class="photo-timeline-track" aria-hidden="true"><span class="photo-timeline-fill"></span></span>
+            </button>
+            <div class="photo-viewport" tabindex="0" role="region" aria-label="Yushinkai photos. Use the arrow keys to change photos.">
+              <div class="photo-track"></div>
+            </div>
+          </div>
+          <div class="photo-footer">
+            <div class="photo-caption"></div>
+            <div class="photo-controls" aria-label="Photo controls">
+              <div class="photo-controls-row">
+                <button type="button" class="gallery-step previous" aria-label="Previous photo"></button>
+                <span class="photo-count"></span>
+                <button type="button" class="gallery-step next" aria-label="Next photo"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="no-photos" hidden>More club photos will be added here.</p>
+        <noscript><figure class="static-photo"><img src="/assets/yushinkai-dojo.webp" alt="Two kendoka in armor face each other on the Yushinkai dojo floor." width="854" height="480"><figcaption>Practice at Yushinkai</figcaption></figure></noscript>
+      </section>
+    </article>
+    <dialog class="rsvp-dialog" aria-labelledby="rsvp-thank-you" aria-describedby="rsvp-thank-you-message rsvp-storage-note">
+      <div class="rsvp-dialog-content">
+        <span class="rsvp-dialog-mark" aria-hidden="true"></span>
+        <h2 id="rsvp-thank-you">Thanks for signing up!</h2>
+        <p id="rsvp-thank-you-message">See you at practice with Yushinkai.</p>
+        <p class="rsvp-storage-note" id="rsvp-storage-note" hidden>Your RSVP has been saved on this device.</p>
+        <form method="dialog"><button class="rsvp-close" autofocus>Close</button></form>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26322b">
+  <meta name="description" content="Thiệp mời tham dự buổi tập của Yushinkai Kendo Team.">
+  <title>Yushinkai</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/assets/fonts.css?v=4">
+  <link rel="stylesheet" href="/assets/site.css?v=13">
+  <script type="module" src="/assets/site.js?v=8"></script>
+  <script type="application/json" id="invitation-copy">{"rsvp":{"confirmed":"Yushinkai xin cảm ơn đã xác nhận tham gia.","local":"Đã lưu xác nhận trên thiết bị này.","missing":"Vui lòng nhập họ và tên để xác nhận.","saving":"Đang lưu xác nhận…","error":"Chưa lưu được xác nhận. Vui lòng thử lại."}}</script>
+  <noscript><style>.rsvp, .photo-controls { display: none !important }</style></noscript>
+</head>
+<body>
+
+  <main class="invite-shell" id="thiep" tabindex="-1">
+    <article class="fold-card" aria-labelledby="invite-title">
+      <section class="letter-pane">
+        <div class="letter-header">
+          <img class="letter-logo" src="/assets/yushinkai-logo.png?v=2" alt="Yushinkai Kendo Team" width="147" height="64" loading="lazy">
+          <details class="language-switch">
+          <summary aria-label="Đổi ngôn ngữ · Tiếng Việt"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#vi"></use></svg></summary>
+          <ul>
+            <li><a href="/join/" lang="vi" hreflang="vi" aria-current="page"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#vi"></use></svg><span>Tiếng Việt</span></a></li>
+            <li><a href="/en/join/" lang="en" hreflang="en"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#en"></use></svg><span>English</span></a></li>
+            <li><a href="/ja/join/" lang="ja" hreflang="ja"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ja"></use></svg><span>日本語</span></a></li>
+            <li><a href="/ko/join/" lang="ko" hreflang="ko"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ko"></use></svg><span>한국어</span></a></li>
+          </ul>
+        </details>
+        </div>
+        <h1 id="invite-title" tabindex="-1">Kính gửi các Sensei và các Senpai,</h1>
+        <div class="invite-copy">
+          <p>Chúng con cảm ơn các Sensei và các Senpai đã dành thời gian chỉ bảo và giúp đỡ Yushinkai trong những buổi tập vừa qua.</p>
+          <p>Kính chúc các Sensei và các Senpai luôn mạnh khỏe và có nhiều niềm vui khi tập Kendo.</p>
+          <p class="invite-request">Buổi tập sắp tới, chúng con xin kính mời các Sensei và các Senpai đến tập cùng Yushinkai.</p>
+        </div>
+        <dl class="event">
+          <div><dt>Thời gian</dt><dd id="gio-tap"><time datetime="2026-12-31">31/12/2026</time></dd></div>
+          <div>
+            <dt>Địa điểm</dt>
+            <dd id="noi-tap"><a href="https://www.bing.com/maps/search?v=2&amp;pc=FACEBK&amp;mid=8100&amp;name=S%E1%BB%91+8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+Hanoi%2C+Vietnam&amp;mkt=en-US&amp;FORM=FBKPL1&amp;style=r&amp;q=8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+H%C3%A0+N%E1%BB%99i%2C+Vi%E1%BB%87t+Nam&amp;cp=21.042124%7E105.846530&amp;lvl=16" target="_blank" rel="noopener noreferrer">Số 8 Nguyễn Trường Tộ, Ba Đình, Hanoi, Vietnam</a></dd>
+          </div>
+        </dl>
+        <form class="rsvp" id="rsvp">
+          <label for="ho-va-ten">Họ và tên</label>
+          <div class="rsvp-row">
+            <input type="text" id="ho-va-ten" name="name" required maxlength="64" autocomplete="name" placeholder="Nhập họ và tên">
+            <button type="submit">Tôi sẽ tham gia</button>
+          </div>
+          <p class="rsvp-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="photo-pane" aria-labelledby="photo-title">
+        <h2 id="photo-title">Kỷ niệm của Yushinkai</h2>
+        <div class="gallery" hidden>
+          <div class="photo-media">
+            <button class="photo-timeline" type="button" aria-label="Tự chuyển ảnh" aria-pressed="true">
+              <span class="photo-timeline-track" aria-hidden="true"><span class="photo-timeline-fill"></span></span>
+            </button>
+            <div class="photo-viewport" tabindex="0" role="region" aria-label="Ảnh của Yushinkai. Dùng phím mũi tên để chuyển ảnh.">
+              <div class="photo-track"></div>
+            </div>
+          </div>
+          <div class="photo-footer">
+            <div class="photo-caption"></div>
+            <div class="photo-controls" aria-label="Điều khiển ảnh">
+              <div class="photo-controls-row">
+                <button type="button" class="gallery-step previous" aria-label="Ảnh trước"></button>
+                <span class="photo-count"></span>
+                <button type="button" class="gallery-step next" aria-label="Ảnh tiếp"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="no-photos" hidden>CLB sẽ bổ sung ảnh tại đây.</p>
+        <noscript><figure class="static-photo"><img src="/assets/yushinkai-dojo.webp" alt="Hai kendoka mặc giáp đứng đối diện nhau trên sàn tập Yushinkai." width="854" height="480"><figcaption>Một buổi tập tại Yushinkai</figcaption></figure></noscript>
+      </section>
+    </article>
+    <dialog class="rsvp-dialog" aria-labelledby="rsvp-thank-you" aria-describedby="rsvp-thank-you-message rsvp-storage-note">
+      <div class="rsvp-dialog-content">
+        <span class="rsvp-dialog-mark" aria-hidden="true"></span>
+        <h2 id="rsvp-thank-you">Cảm ơn đã đăng ký!</h2>
+        <p id="rsvp-thank-you-message">Hẹn gặp tại buổi tập cùng Yushinkai.</p>
+        <p class="rsvp-storage-note" id="rsvp-storage-note" hidden>Thông tin xác nhận đã được lưu trên thiết bị này.</p>
+        <form method="dialog"><button class="rsvp-close" autofocus>Đóng</button></form>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

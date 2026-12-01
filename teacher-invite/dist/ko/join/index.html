@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26322b">
+  <meta name="description" content="유신카이 검도팀 수련에 초대합니다.">
+  <title>Yushinkai</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/assets/fonts.css?v=4">
+  <link rel="stylesheet" href="/assets/site.css?v=13">
+  <script type="module" src="/assets/site.js?v=8"></script>
+  <script type="application/json" id="invitation-copy">{"rsvp":{"confirmed":"참석을 알려 주셔서 감사합니다.","local":"참석 확인이 이 기기에 저장되었습니다.","missing":"성함을 입력해 주세요.","saving":"참석 확인을 저장하는 중입니다…","error":"참석 확인을 저장하지 못했습니다. 다시 시도해 주세요."},"photos":{"/assets/yushinkai-dojo.webp":{"alt":"유신카이 도장에서 호구를 착용한 두 사람이 마주 서 있는 모습.","title":"유신카이의 수련 풍경","caption":"도장 수련 중 두 사람이 마주 보고 있습니다."},"/assets/yushinkai-match.webp":{"alt":"여자 단체전 결승에서 맞붙은 유신카이와 하노이 검도 클럽 선수들.","title":"경기장에서","caption":"2025년 베트남 검도 선수권 대회 여자 단체전 결승에서 유신카이는 하노이 검도 클럽과 맞붙었습니다.","credit":"베트남 검도 연맹"},"/assets/yushinkai-team.webp":{"alt":"시상대에서 은메달을 받은 유신카이 여자 선수단.","title":"함께 나눈 기쁨","caption":"유신카이 여자팀은 2025년 베트남 검도 선수권 대회에서 은메달을 받았습니다."}}}</script>
+  <noscript><style>.rsvp, .photo-controls { display: none !important }</style></noscript>
+</head>
+<body>
+
+  <main class="invite-shell" id="thiep" tabindex="-1">
+    <article class="fold-card" aria-labelledby="invite-title">
+      <section class="letter-pane">
+        <div class="letter-header">
+          <img class="letter-logo" src="/assets/yushinkai-logo.png?v=2" alt="Yushinkai Kendo Team" width="147" height="64" loading="lazy">
+          <details class="language-switch">
+          <summary aria-label="언어 변경 · 한국어"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ko"></use></svg></summary>
+          <ul>
+            <li><a href="/join/" lang="vi" hreflang="vi"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#vi"></use></svg><span>Tiếng Việt</span></a></li>
+            <li><a href="/en/join/" lang="en" hreflang="en"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#en"></use></svg><span>English</span></a></li>
+            <li><a href="/ja/join/" lang="ja" hreflang="ja"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ja"></use></svg><span>日本語</span></a></li>
+            <li><a href="/ko/join/" lang="ko" hreflang="ko" aria-current="page"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ko"></use></svg><span>한국어</span></a></li>
+          </ul>
+        </details>
+        </div>
+        <h1 id="invite-title" tabindex="-1">선생님과 선배님들께</h1>
+        <div class="invite-copy">
+          <p>그동안 수련에서 시간을 내어 가르쳐 주시고 유신카이를 도와주셔서 진심으로 감사합니다.</p>
+          <p>늘 건강하시고, 앞으로도 검도를 즐겁게 이어 가시길 바랍니다.</p>
+          <p class="invite-request">다음 수련에 선생님과 선배님들을 정중히 초대합니다. 유신카이에서 함께 수련할 수 있기를 기대합니다.</p>
+        </div>
+        <dl class="event">
+          <div><dt>날짜</dt><dd id="gio-tap"><time datetime="2026-12-31">2026년 12월 31일</time></dd></div>
+          <div>
+            <dt>장소</dt>
+            <dd id="noi-tap"><a href="https://www.bing.com/maps/search?v=2&amp;pc=FACEBK&amp;mid=8100&amp;name=S%E1%BB%91+8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+Hanoi%2C+Vietnam&amp;mkt=en-US&amp;FORM=FBKPL1&amp;style=r&amp;q=8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+H%C3%A0+N%E1%BB%99i%2C+Vi%E1%BB%87t+Nam&amp;cp=21.042124%7E105.846530&amp;lvl=16" target="_blank" rel="noopener noreferrer">베트남 하노이 바딘구 Nguyễn Trường Tộ 거리 8번지</a></dd>
+          </div>
+        </dl>
+        <form class="rsvp" id="rsvp">
+          <label for="ho-va-ten">이름</label>
+          <div class="rsvp-row">
+            <input type="text" id="ho-va-ten" name="name" required maxlength="64" autocomplete="name" placeholder="성함을 입력해 주세요">
+            <button type="submit">참석하겠습니다</button>
+          </div>
+          <p class="rsvp-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="photo-pane" aria-labelledby="photo-title">
+        <h2 id="photo-title">유신카이의 추억</h2>
+        <div class="gallery" hidden>
+          <div class="photo-media">
+            <button class="photo-timeline" type="button" aria-label="사진 자동 넘기기" aria-pressed="true">
+              <span class="photo-timeline-track" aria-hidden="true"><span class="photo-timeline-fill"></span></span>
+            </button>
+            <div class="photo-viewport" tabindex="0" role="region" aria-label="유신카이 사진입니다. 방향키로 사진을 넘길 수 있습니다.">
+              <div class="photo-track"></div>
+            </div>
+          </div>
+          <div class="photo-footer">
+            <div class="photo-caption"></div>
+            <div class="photo-controls" aria-label="사진 조작">
+              <div class="photo-controls-row">
+                <button type="button" class="gallery-step previous" aria-label="이전 사진"></button>
+                <span class="photo-count"></span>
+                <button type="button" class="gallery-step next" aria-label="다음 사진"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="no-photos" hidden>이곳에 도장 사진이 추가될 예정입니다.</p>
+        <noscript><figure class="static-photo"><img src="/assets/yushinkai-dojo.webp" alt="유신카이 도장에서 호구를 착용한 두 사람이 마주 서 있는 모습." width="854" height="480"><figcaption>유신카이의 수련 풍경</figcaption></figure></noscript>
+      </section>
+    </article>
+    <dialog class="rsvp-dialog" aria-labelledby="rsvp-thank-you" aria-describedby="rsvp-thank-you-message rsvp-storage-note">
+      <div class="rsvp-dialog-content">
+        <span class="rsvp-dialog-mark" aria-hidden="true"></span>
+        <h2 id="rsvp-thank-you">참석 신청 감사합니다!</h2>
+        <p id="rsvp-thank-you-message">유신카이 수련에서 뵙겠습니다.</p>
+        <p class="rsvp-storage-note" id="rsvp-storage-note" hidden>참석 확인이 이 기기에 저장되었습니다.</p>
+        <form method="dialog"><button class="rsvp-close" autofocus>닫기</button></form>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

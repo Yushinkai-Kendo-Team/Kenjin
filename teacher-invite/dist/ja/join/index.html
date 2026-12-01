@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26322b">
+  <meta name="description" content="勇信会剣道チームの稽古へのご招待。">
+  <title>Yushinkai</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/assets/fonts.css?v=4">
+  <link rel="stylesheet" href="/assets/site.css?v=13">
+  <script type="module" src="/assets/site.js?v=8"></script>
+  <script type="application/json" id="invitation-copy">{"rsvp":{"confirmed":"ご参加のご連絡ありがとうございます。","local":"参加の確認内容は、この端末に保存されました。","missing":"お名前をご入力ください。","saving":"保存しています…","error":"保存できませんでした。もう一度お試しください。"},"photos":{"/assets/yushinkai-dojo.webp":{"alt":"勇信会の道場で、防具を着けた二人が向かい合っている様子。","title":"勇信会の稽古風景","caption":"道場での稽古で、二人が向かい合っています。"},"/assets/yushinkai-match.webp":{"alt":"女子団体決勝で対戦する勇信会とハノイ剣道クラブの選手。","title":"試合場にて","caption":"2025年ベトナム剣道選手権大会の女子団体決勝で、勇信会はハノイ剣道クラブと対戦しました。","credit":"ベトナム剣道連盟"},"/assets/yushinkai-team.webp":{"alt":"表彰台で銀メダルを受け取った勇信会女子チーム。","title":"チームで分かち合った喜び","caption":"2025年ベトナム剣道選手権大会で、勇信会女子チームが銀メダルを獲得しました。"}}}</script>
+  <noscript><style>.rsvp, .photo-controls { display: none !important }</style></noscript>
+</head>
+<body>
+
+  <main class="invite-shell" id="thiep" tabindex="-1">
+    <article class="fold-card" aria-labelledby="invite-title">
+      <section class="letter-pane">
+        <div class="letter-header">
+          <img class="letter-logo" src="/assets/yushinkai-logo.png?v=2" alt="Yushinkai Kendo Team" width="147" height="64" loading="lazy">
+          <details class="language-switch">
+          <summary aria-label="言語を切り替える · 日本語"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ja"></use></svg></summary>
+          <ul>
+            <li><a href="/join/" lang="vi" hreflang="vi"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#vi"></use></svg><span>Tiếng Việt</span></a></li>
+            <li><a href="/en/join/" lang="en" hreflang="en"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#en"></use></svg><span>English</span></a></li>
+            <li><a href="/ja/join/" lang="ja" hreflang="ja" aria-current="page"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ja"></use></svg><span>日本語</span></a></li>
+            <li><a href="/ko/join/" lang="ko" hreflang="ko"><svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#ko"></use></svg><span>한국어</span></a></li>
+          </ul>
+        </details>
+        </div>
+        <h1 id="invite-title" tabindex="-1">先生方、先輩方へ</h1>
+        <div class="invite-copy">
+          <p>日頃の稽古でお時間を割いてご指導くださり、勇信会を支えてくださっていることに、心より感謝申し上げます。</p>
+          <p>皆さまがこれからもお健やかに、剣道を楽しんで続けられますようお祈り申し上げます。</p>
+          <p class="invite-request">次回の稽古にも、ぜひお越しください。勇信会一同、皆さまとご一緒に稽古できることを楽しみにしております。</p>
+        </div>
+        <dl class="event">
+          <div><dt>日程</dt><dd id="gio-tap"><time datetime="2026-12-31">2026年12月31日</time></dd></div>
+          <div>
+            <dt>会場</dt>
+            <dd id="noi-tap"><a href="https://www.bing.com/maps/search?v=2&amp;pc=FACEBK&amp;mid=8100&amp;name=S%E1%BB%91+8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+Hanoi%2C+Vietnam&amp;mkt=en-US&amp;FORM=FBKPL1&amp;style=r&amp;q=8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+H%C3%A0+N%E1%BB%99i%2C+Vi%E1%BB%87t+Nam&amp;cp=21.042124%7E105.846530&amp;lvl=16" target="_blank" rel="noopener noreferrer">ベトナム・ハノイ市 バーディン区 Nguyễn Trường Tộ 通り8番地</a></dd>
+          </div>
+        </dl>
+        <form class="rsvp" id="rsvp">
+          <label for="ho-va-ten">お名前</label>
+          <div class="rsvp-row">
+            <input type="text" id="ho-va-ten" name="name" required maxlength="64" autocomplete="name" placeholder="お名前をご入力ください">
+            <button type="submit">参加します</button>
+          </div>
+          <p class="rsvp-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="photo-pane" aria-labelledby="photo-title">
+        <h2 id="photo-title">勇信会の思い出</h2>
+        <div class="gallery" hidden>
+          <div class="photo-media">
+            <button class="photo-timeline" type="button" aria-label="写真を自動で切り替える" aria-pressed="true">
+              <span class="photo-timeline-track" aria-hidden="true"><span class="photo-timeline-fill"></span></span>
+            </button>
+            <div class="photo-viewport" tabindex="0" role="region" aria-label="勇信会の写真。矢印キーで写真を切り替えられます。">
+              <div class="photo-track"></div>
+            </div>
+          </div>
+          <div class="photo-footer">
+            <div class="photo-caption"></div>
+            <div class="photo-controls" aria-label="写真の操作">
+              <div class="photo-controls-row">
+                <button type="button" class="gallery-step previous" aria-label="前の写真"></button>
+                <span class="photo-count"></span>
+                <button type="button" class="gallery-step next" aria-label="次の写真"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="no-photos" hidden>こちらに写真を追加する予定です。</p>
+        <noscript><figure class="static-photo"><img src="/assets/yushinkai-dojo.webp" alt="勇信会の道場で、防具を着けた二人が向かい合っている様子。" width="854" height="480"><figcaption>勇信会の稽古風景</figcaption></figure></noscript>
+      </section>
+    </article>
+    <dialog class="rsvp-dialog" aria-labelledby="rsvp-thank-you" aria-describedby="rsvp-thank-you-message rsvp-storage-note">
+      <div class="rsvp-dialog-content">
+        <span class="rsvp-dialog-mark" aria-hidden="true"></span>
+        <h2 id="rsvp-thank-you">お申し込みありがとうございます</h2>
+        <p id="rsvp-thank-you-message">稽古でお会いできることを楽しみにしております。</p>
+        <p class="rsvp-storage-note" id="rsvp-storage-note" hidden>参加の確認内容は、この端末に保存されました。</p>
+        <form method="dialog"><button class="rsvp-close" autofocus>閉じる</button></form>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

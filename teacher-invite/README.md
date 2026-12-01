@@ -6,15 +6,17 @@ Chạy từ thư mục gốc của repo bằng Python 3.
 py -m http.server 4173 --bind 127.0.0.1 --directory teacher-invite/dist
 ```
 
-Mở [thiệp mời local](http://127.0.0.1:4173/). Cảnh tự đổi mùa sau mỗi 2,5 giây. Chạm hoa diên vỹ để mở thiệp. Đường dẫn cũ `/thiep-gap/` vẫn mở thiệp. Tham số `?ten=` điền trước họ tên trên form xác nhận. Người xem tự gửi xác nhận bằng nút **Tôi sẽ tham gia**.
+Mở [thiệp mời local](http://127.0.0.1:4173/). Cảnh tự đổi mùa sau mỗi 2,5 giây. Chạm hoa diên vỹ để vào `/join/`. Tiếng Việt dùng đường dẫn gốc, còn tiếng Anh, Nhật và Hàn có tiền tố `/en/`, `/ja/` và `/ko/`. Đường dẫn cũ `/thiep-gap/` chuyển tới `/join/`. Tham số `?ten=` điền trước họ tên và được giữ khi đổi ngôn ngữ hoặc mở thiệp.
 
 Câu mở đầu lấy từ cuối quyển Thủy của Miyamoto Musashi. Dòng tiếng Nhật giữ cách viết **萬日** theo ấn bản năm 1939. [Bản quét trang 38 của Thư viện Quốc hội Nhật Bản](https://dl.ndl.go.jp/pid/1071527/1/23)
 
-Dữ liệu album nằm trong `dist/assets/content.js`. Lời cảm ơn, lời chúc, đoạn mời, thời gian và địa điểm nằm trong `dist/index.html`. Album dành sẵn chỗ theo chú thích cao nhất và tự chuyển sau sáu giây khi ảnh đang hiển thị. Thanh ở mép dưới ảnh dùng chung đồng hồ với album và có thể chạm để giữ hoặc phát tiếp. Hỗ trợ nút trước/sau, phím mũi tên và thao tác vuốt. Chế độ giảm chuyển động mở thiệp ngay và mặc định tắt chuyển mùa lẫn tự chuyển ảnh.
+Dữ liệu album nằm trong `dist/assets/content.js`. Bốn bản dịch nằm trong `src/locales.mjs`, còn bố cục dùng `src/invitation.html`. Sau khi sửa nội dung, chạy `node teacher-invite/tools/build-invitation.mjs` từ thư mục gốc của repo bằng Node.js 22.7 trở lên để cập nhật các trang trong `dist/`.
+
+Album dành sẵn chỗ theo chú thích cao nhất và tự chuyển sau sáu giây khi ảnh đang hiển thị. Thanh ở mép dưới ảnh dùng chung đồng hồ với album và có thể chạm để giữ hoặc phát tiếp. Hỗ trợ nút trước/sau, phím mũi tên và thao tác vuốt. Chế độ giảm chuyển động mở thiệp ngay và mặc định tắt chuyển mùa lẫn tự chuyển ảnh.
 
 ## Xác nhận tham gia
 
-Khi `rsvpEndpoint` để trống, nút **Tôi sẽ tham gia** chỉ lưu bản xác nhận trong trình duyệt. Khi tích hợp Google Sheets, đặt `rsvpEndpoint` thành URL API tiếp nhận xác nhận, chẳng hạn `/api/rsvp` trên cùng tên miền. API ghi dữ liệu vào bảng rồi trả HTTP 2xx với JSON `{"ok":true}`.
+Popup cảm ơn xuất hiện sau khi lưu xác nhận thành công. Khi `rsvpEndpoint` để trống, nút **Tôi sẽ tham gia** lưu xác nhận trong trình duyệt và popup ghi rõ nơi lưu. Khi tích hợp Google Sheets, đặt `rsvpEndpoint` thành URL API tiếp nhận xác nhận, chẳng hạn `/api/rsvp` trên cùng tên miền. API ghi dữ liệu vào bảng rồi trả HTTP 2xx với JSON `{"ok":true}`.
 
 Trang gửi JSON có bốn trường.
 

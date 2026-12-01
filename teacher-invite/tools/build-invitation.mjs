@@ -1,0 +1,70 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { photos } from '../dist/assets/content.js';
+import { locales } from '../src/locales.mjs';
+
+const template = await readFile(new URL('../src/invitation.html', import.meta.url), 'utf8');
+const codes = Object.keys(locales);
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const escape = text => text.replace(/[&<>"]/g, char => entities[char]);
+
+function route(code, join) {
+  const segments = [code === 'vi' ? '' : code, join ? 'join' : ''].filter(Boolean);
+  return segments.length ? `/${segments.join('/')}/` : '/';
+}
+
+function flag(code) {
+  return `<svg class="language-flag" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><use href="/assets/language-flags.svg#${code}"></use></svg>`;
+}
+
+function languagePicker(current, join) {
+  const links = codes.map(code => {
+    const active = code === current ? ' aria-current="page"' : '';
+    return `            <li><a href="${route(code, join)}" lang="${code}" hreflang="${code}"${active}>${flag(code)}<span>${escape(locales[code].name)}</span></a></li>`;
+  });
+  return `<details class="language-switch">
+          <summary aria-label="${escape(locales[current].language)} · ${escape(locales[current].name)}">${flag(current)}</summary>
+          <ul>
+${links.join('\n')}
+          </ul>
+        </details>`;
+}
+
+function render(code, join) {
+  const locale = locales[code];
+  const firstPhoto = photos[0];
+  const fallback = firstPhoto && { ...firstPhoto, ...locale.photos?.[firstPhoto.src] };
+  const values = Object.fromEntries(Object.entries(locale)
+    .filter(([, value]) => typeof value === 'string')
+    .map(([key, value]) => [key, escape(value)]));
+  Object.assign(values, {
+    lang: code,
+    cardHidden: join ? '' : ' hidden',
+    joinPath: route(code, true),
+    introLanguages: languagePicker(code, false),
+    cardLanguages: languagePicker(code, true),
+    fallbackSrc: escape(fallback?.src ?? ''),
+    fallbackAlt: escape(fallback?.alt ?? ''),
+    fallbackCaption: escape(fallback?.title ?? ''),
+    runtime: JSON.stringify({ rsvp: locale.rsvp, photos: locale.photos }).replace(/</g, '\\u003c'),
+  });
+  const sections = {
+    intro: !join,
+    introFonts: !join && (code === 'vi' || code === 'en'),
+    fallbackPhoto: Boolean(fallback),
+    fallbackEmpty: !fallback,
+  };
+  return template
+    .replace(/^{{#(\w+)}}\r?\n([\s\S]*?)^{{\/\1}}\r?\n/gm, (_, key, content) => sections[key] ? content : '')
+    .replace(/{{(\w+)}}/g, (_, key) => {
+      if (!(key in values)) throw new Error(`Missing template value: ${key}`);
+      return values[key];
+    });
+}
+
+for (const code of codes) {
+  for (const join of [false, true]) {
+    const folder = new URL(`../dist${route(code, join)}`, import.meta.url);
+    await mkdir(folder, { recursive: true });
+    await writeFile(new URL('index.html', folder), render(code, join));
+  }
+}

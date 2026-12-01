@@ -1,4 +1,4 @@
-# The static preview is edited directly in dist.
+# The generated HTML and static assets are deployed from dist.
 !dist/
 !dist/**
 

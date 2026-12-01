@@ -1,57 +1,91 @@
-import { invitation, photos, rsvpEndpoint } from './content.js';
+import { invitation, photos as clubPhotos, rsvpEndpoint } from './content.js';
 import { initSeasons } from './seasons.js?v=7';
 import { initBloom } from './bloom.js?v=4';
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const forest = document.querySelector('.forest');
-const flower = document.querySelector('.forest-open');
-const card = document.getElementById('thiep');
-const cardTitle = document.getElementById('invite-title');
-const seasons = initSeasons(forest, motion);
-const playBloom = initBloom(flower, motion);
+const copy = JSON.parse(document.getElementById('invitation-copy').textContent);
+const photos = clubPhotos.map(photo => ({ ...photo, ...copy.photos?.[photo.src] }));
 
-function showCard() {
-  seasons.stop();
-  forest.hidden = true;
-  cardTitle.focus({ preventScroll: true });
+function initIntro(forest) {
+  const flower = forest.querySelector('.forest-open');
+  const card = document.getElementById('thiep');
+  const cardTitle = document.getElementById('invite-title');
+  const seasons = initSeasons(forest, motion);
+  const playBloom = initBloom(flower, motion);
+  const introPath = window.location.pathname;
+  let isOpening = false;
+
+  function showCard() {
+    history.pushState(null, '', flower.href);
+    seasons.stop();
+    forest.hidden = true;
+    card.hidden = false;
+    card.classList.remove('is-revealing');
+    cardTitle.focus({ preventScroll: true });
+  }
+
+  window.addEventListener('popstate', () => {
+    if (forest.hidden && window.location.pathname === introPath) window.location.reload();
+  });
+
+  flower.addEventListener('click', async event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (isOpening) return;
+    isOpening = true;
+    flower.setAttribute('aria-disabled', 'true');
+    if (motion.matches) {
+      showCard();
+      return;
+    }
+
+    forest.classList.add('is-opening');
+    seasons.pause();
+    const hasFrames = await playBloom().catch(() => false);
+    if (motion.matches) {
+      showCard();
+      return;
+    }
+
+    if (!hasFrames) {
+      const still = flower.querySelector('.iris-bloom');
+      still.loading = 'eager';
+      still.decode().then(() => {
+        if (forest.classList.contains('is-leaving') || motion.matches) return;
+        still.hidden = false;
+        forest.classList.add('is-bloom-fallback');
+      }, () => {});
+    }
+    window.setTimeout(() => {
+      card.classList.add('is-revealing');
+      card.hidden = false;
+      forest.classList.add('is-leaving');
+      window.setTimeout(showCard, 820);
+    }, hasFrames ? 160 : 380);
+  });
 }
 
-flower.addEventListener('click', async () => {
-  flower.disabled = true;
-  if (motion.matches) {
-    card.hidden = false;
-    showCard();
-    return;
-  }
+for (const link of document.querySelectorAll('.language-switch a, .forest-open')) {
+  link.search = window.location.search;
+}
 
-  forest.classList.add('is-opening');
-  seasons.pause();
-  const hasFrames = await playBloom().catch(() => false);
-  if (motion.matches) {
-    card.hidden = false;
-    showCard();
-    return;
+const languageSwitches = document.querySelectorAll('.language-switch');
+document.addEventListener('click', event => {
+  for (const picker of languageSwitches) {
+    if (picker.open && !picker.contains(event.target)) picker.open = false;
   }
-
-  if (!hasFrames) {
-    const still = flower.querySelector('.iris-bloom');
-    still.loading = 'eager';
-    still.decode().then(() => {
-      if (forest.classList.contains('is-leaving') || motion.matches) return;
-      still.hidden = false;
-      forest.classList.add('is-bloom-fallback');
-    }, () => {});
-  }
-  window.setTimeout(() => {
-    card.classList.add('is-revealing');
-    card.hidden = false;
-    forest.classList.add('is-leaving');
-    window.setTimeout(() => {
-      showCard();
-      card.classList.remove('is-revealing');
-    }, 820);
-  }, hasFrames ? 160 : 380);
 });
+for (const picker of languageSwitches) {
+  picker.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !picker.open) return;
+    event.preventDefault();
+    picker.open = false;
+    picker.querySelector('summary').focus();
+  });
+}
+
+const forest = document.querySelector('.forest');
+if (forest) initIntro(forest);
 
 function normalizeName(value) {
   const name = value.normalize('NFC').trim().replace(/^(?:thầy|senpai)(?:\s+|$)/iu, '').replace(/\s+/g, ' ');
@@ -62,6 +96,8 @@ function initRsvp(form) {
   const input = form.elements.name;
   const button = form.querySelector('button');
   const status = form.querySelector('.rsvp-status');
+  const dialog = document.querySelector('.rsvp-dialog');
+  const messages = copy.rsvp;
   const mode = rsvpEndpoint ? 'remote' : 'local';
   const storageKey = `yushinkai:rsvp:${invitation.id}:${mode}`;
   let confirmed = null;
@@ -75,26 +111,33 @@ function initRsvp(form) {
 
   const nameFromLink = new URLSearchParams(window.location.search).get('ten') ?? '';
   input.value = normalizeName(nameFromLink || confirmed?.name || '');
+  dialog.querySelector('.rsvp-storage-note').hidden = Boolean(rsvpEndpoint);
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => input.focus({ preventScroll: true }));
 
   function updateConfirmation() {
     const name = normalizeName(input.value);
     const registered = Boolean(name && confirmed?.name === name);
     button.disabled = registered;
     status.removeAttribute('data-error');
-    status.textContent = registered
-      ? (rsvpEndpoint ? 'Yushinkai xin cảm ơn đã xác nhận tham gia.' : 'Đã lưu xác nhận trên thiết bị này.')
-      : '';
+    status.textContent = registered ? messages[rsvpEndpoint ? 'confirmed' : 'local'] : '';
   }
 
   updateConfirmation();
-  input.addEventListener('input', updateConfirmation);
+  input.addEventListener('invalid', () => input.setCustomValidity(messages.missing));
+  input.addEventListener('input', () => {
+    input.setCustomValidity('');
+    updateConfirmation();
+  });
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const name = normalizeName(input.value);
     if (!name) {
       status.dataset.error = 'true';
-      status.textContent = 'Vui lòng nhập họ và tên để xác nhận.';
+      status.textContent = messages.missing;
       input.focus();
       return;
     }
@@ -104,7 +147,7 @@ function initRsvp(form) {
     updateConfirmation();
     button.disabled = true;
     input.readOnly = true;
-    status.textContent = 'Đang lưu xác nhận…';
+    status.textContent = messages.saving;
     try {
       if (pending?.name !== name) {
         pending = { id: crypto.randomUUID(), event: invitation.id, name, attendance: 'yes' };
@@ -129,10 +172,12 @@ function initRsvp(form) {
     } catch {
       button.disabled = false;
       status.dataset.error = 'true';
-      status.textContent = 'Chưa lưu được xác nhận. Vui lòng thử lại.';
+      status.textContent = messages.error;
+      return;
     } finally {
       input.readOnly = false;
     }
+    dialog.showModal();
   });
 }
 
