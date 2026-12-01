@@ -406,6 +406,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 .letter-pane h1 { font-size: clamp(2.04rem, 2.8vw, 2.68rem); line-height: 1.02; text-wrap: pretty; }
 :is(:root:lang(ja), :root:lang(ko)) .letter-pane h1 { line-height: 1.28; }
 .invite-copy { margin-top: 1rem; font-size: clamp(1rem, 1.295vw, 1.08rem); line-height: 1.66; color: var(--muted); }
+:root:lang(ko) .invite-copy { word-break: keep-all; overflow-wrap: anywhere; }
 .invite-copy p + p { margin-top: .58rem; }
 .invite-copy .invite-request { margin-top: 1.04rem; color: var(--plum-ink); }
 .event {
