@@ -209,7 +209,7 @@ function initGallery(gallery) {
 
   function loadPhoto(index, priority = 'low') {
     const image = slides[index].firstElementChild;
-    image.fetchPriority = priority;
+    if (priority !== 'low' || !image.hasAttribute('src')) image.fetchPriority = priority;
     if (!image.hasAttribute('src')) image.src = clubPhotos[index].src;
   }
 
@@ -222,7 +222,7 @@ function initGallery(gallery) {
         loadPhoto(slides.indexOf(target));
         observer.unobserve(target);
       }
-    }, { root: viewport, rootMargin: '0px 45%' });
+    }, { root: viewport, threshold: .01 });
     slides.slice(1).forEach(slide => upcoming.observe(slide));
   }
 
@@ -234,6 +234,7 @@ function initGallery(gallery) {
   let scrolling = false;
   let playFromTimeline = false;
   let scrollTimer;
+  let warmTimer;
   const playback = fill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
     duration: 6000,
     fill: 'both',
@@ -254,8 +255,14 @@ function initGallery(gallery) {
   function syncPlayback() {
     const keyboardFocus = gallery.matches(':has(:focus-visible)') && !(playFromTimeline && timeline.matches(':focus'));
     const running = !paused && !hovered && inView && !scrolling && !document.hidden && !keyboardFocus;
-    if (running && playback.playState !== 'running') playback.play();
-    if (!running && playback.playState === 'running') playback.pause();
+    if (running && playback.playState !== 'running') {
+      playback.play();
+      warmTimer = window.setTimeout(() => loadPhoto((targetSlide + 1) % slides.length), 2700);
+    }
+    if (!running && playback.playState === 'running') {
+      clearTimeout(warmTimer);
+      playback.pause();
+    }
   }
 
   function step(direction) {
