@@ -21,7 +21,9 @@ export function initSeasons(forest, motion) {
       picture.className = 'season-plate';
       picture.setAttribute('aria-hidden', 'true');
       picture.innerHTML = `
+        <source type="image/avif" media="(max-width: 650px)" srcset="/assets/season-${season}-mobile.avif">
         <source media="(max-width: 650px)" srcset="/assets/season-${season}-mobile.webp">
+        <source type="image/avif" srcset="/assets/season-${season}.avif">
         <img src="/assets/season-${season}.webp" alt="" width="1350" height="900" fetchpriority="low">
       `;
       backdrop.append(picture);

@@ -7,6 +7,7 @@ export function initBloom(flower, motion) {
   const canvas = flower.querySelector('.iris-frames');
   const atlas = new Image();
   let loading;
+  let warmTimer;
 
   function load(priority) {
     atlas.fetchPriority = priority;
@@ -19,12 +20,23 @@ export function initBloom(flower, motion) {
     return loading;
   }
 
-  window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+  function warm() {
     if (!motion.matches) load('low');
-  }));
+  }
+
+  const connection = navigator.connection;
+  if (!connection?.saveData && (!connection?.effectiveType || connection.effectiveType === '4g')) {
+    flower.closest('.forest').querySelector('.season-plate img').decode().catch(() => {}).then(() => {
+      if (!loading) warmTimer = window.setTimeout(warm, 3200);
+    });
+  }
+  for (const event of ['pointerenter', 'pointerdown', 'focus']) {
+    flower.addEventListener(event, warm, { once: true });
+  }
 
   return async function play() {
     // Keep the invitation accessible if the connection is too slow to load the sheet.
+    clearTimeout(warmTimer);
     let deadline;
     const timeout = new Promise(resolve => { deadline = window.setTimeout(resolve, 650, null); });
     const image = await Promise.race([load('high'), timeout]);

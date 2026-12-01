@@ -316,6 +316,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 }
 
 .invite-shell {
+  --paper-brush: url('./handbook-brush-complete.webp');
   --card-paper:
     url('./paper-grain.png') 0 0 / 288px repeat,
     url('./handbook-paper.webp') center / cover no-repeat #eee7dc;
@@ -350,7 +351,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   z-index: -1;
   inset: 0;
   background:
-    url('./handbook-brush-complete.webp') left -118px top -216px / min(51rem, 75vw) auto no-repeat,
+    var(--paper-brush) left -118px top -216px / min(51rem, 75vw) auto no-repeat,
     url('./handbook-iris-complete.webp') right clamp(6px, 1.2vw, 22px) bottom 8px / min(11vw, 128px) auto no-repeat;
   opacity: .36;
   pointer-events: none;
@@ -386,6 +387,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   background: radial-gradient(ellipse at 50% 46%, #faf2ef8c, #f5ede94f 64%, transparent 100%);
 }
 .kendo-sketch picture { display: block; aspect-ratio: 600 / 252; content-visibility: auto; }
+.kendo-sketch picture img:not([src]) { visibility: hidden; }
 .kendo-sketch img { width: 100%; height: auto; }
 @keyframes fold-reveal {
   0% { opacity: 0; transform: perspective(1500px) translateY(32px) scale(.94) rotateY(-13deg); }
@@ -513,7 +515,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
     linear-gradient(159deg, #fffbf517, transparent 47%, #a6927d17);
 }
 .photo-pane::before {
-  background: url('./handbook-brush-complete.webp') right -105px top -133px / min(28vw, 300px) auto no-repeat;
+  background: var(--paper-brush) right -105px top -133px / min(28vw, 300px) auto no-repeat;
   opacity: .58;
 }
 .photo-pane h2 { margin-bottom: clamp(.85rem, 1.9vw, 1.35rem); font-size: clamp(2rem, 2.9vw, 3.05rem); line-height: 1; }
@@ -550,6 +552,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 .photo-track { display: flex; height: 100%; }
 .photo-slide { flex: 0 0 100%; min-width: 0; height: 100%; scroll-snap-align: start; }
 .photo-slide img { width: 100%; height: 100%; object-fit: cover; }
+.photo-slide img:not([src]) { visibility: hidden; }
 .photo-footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -558,6 +561,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   margin-top: .83rem;
 }
 .photo-caption { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; overflow-wrap: anywhere; }
+.photo-caption:empty { min-height: 5.25rem; }
 .photo-caption-item { grid-area: 1 / 1; }
 .photo-caption-item[inert] { visibility: hidden; }
 .photo-caption h3 { font-size: clamp(1.6rem, 2.3vw, 2.2rem); line-height: 1.05; }
@@ -641,7 +645,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   .forest-open { width: clamp(218px, 74vw, 332px); align-self: center; }
   .iris { max-width: 42svh; }
   .iris-flower { filter: var(--flower-light); }
-  .invite-shell { --invite-top: .7rem; --invite-bottom: 1.1rem; padding-inline: .55rem; }
+  .invite-shell { --invite-top: .7rem; --invite-bottom: 1.1rem; --paper-brush: url('./handbook-brush-mobile.webp'); padding-inline: .55rem; }
   .kendo-sketch { width: calc(100% - .4rem); }
   .fold-card {
     grid-template-columns: minmax(0, 1fr);

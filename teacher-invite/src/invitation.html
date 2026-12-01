@@ -4,25 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#26322b">
-  <meta name="description" content="{{description}}">
+  <meta name="description" content="{{description}}" data-t="description" data-t-attr="content">
   <title>Yushinkai</title>
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
 {{#introFonts}}
   <link rel="preload" href="/assets/fonts/cormorant-intro-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/cormorant-intro-italic.woff2" as="font" type="font/woff2" crossorigin>
 {{/introFonts}}
+{{#intro}}
+  <link rel="modulepreload" href="/assets/seasons.js?v=8">
+  <link rel="modulepreload" href="/assets/bloom.js?v=5">
+{{/intro}}
   <link rel="stylesheet" href="/assets/fonts.css?v=4">
-  <link rel="stylesheet" href="/assets/site.css?v=15">
-  <script type="module" src="/assets/site.js?v=8"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=16">
+  <link rel="modulepreload" href="/assets/content.js">
+  <script type="module" src="/assets/site.js?v=9"></script>
   <script type="application/json" id="invitation-copy">{{runtime}}</script>
-  <noscript><style>.rsvp, .photo-controls { display: none !important }</style></noscript>
+  <noscript><style>.rsvp, .gallery, [data-lazy-sketch] { display: none !important }</style></noscript>
 </head>
 <body>
 {{#intro}}
   <section class="forest" id="mo-dau" data-season="spring" aria-labelledby="forest-title">
     <div class="forest-backdrop" aria-hidden="true">
       <picture class="season-plate is-active" data-plate="spring">
+        <source type="image/avif" media="(max-width: 650px)" srcset="/assets/season-spring-mobile.avif">
         <source media="(max-width: 650px)" srcset="/assets/season-spring-mobile.webp">
+        <source type="image/avif" srcset="/assets/season-spring.avif">
         <img src="/assets/season-spring.webp" alt="" width="1350" height="900" fetchpriority="high">
       </picture>
     </div>
@@ -40,14 +47,14 @@
       {{introLanguages}}
       <figure class="forest-copy">
         <blockquote cite="https://dl.ndl.go.jp/pid/1071527/1/23">
-          <h1 id="forest-title">{{quoteFirst}}<br><em>{{quoteSecond}}</em></h1>
+          <h1 id="forest-title"><span data-t="quoteFirst">{{quoteFirst}}</span><br><em data-t="quoteSecond">{{quoteSecond}}</em></h1>
           <p class="quote-japanese" lang="ja"><span>千日の稽古を鍛とし、</span><wbr><span>萬日の稽古を錬とす。</span></p>
         </blockquote>
         <figcaption class="quote-source">
-          <a href="https://dl.ndl.go.jp/pid/1071527/1/23" target="_blank" rel="noopener noreferrer"><span class="quote-author">Miyamoto Musashi</span><span class="quote-separator"> · </span><span class="quote-work"><cite>{{quoteBook}}</cite>{{quotePage}}</span></a>
+          <a href="https://dl.ndl.go.jp/pid/1071527/1/23" target="_blank" rel="noopener noreferrer"><span class="quote-author">Miyamoto Musashi</span><span class="quote-separator"> · </span><span class="quote-work"><cite data-t="quoteBook">{{quoteBook}}</cite><span data-t="quotePage">{{quotePage}}</span></span></a>
         </figcaption>
       </figure>
-      <a class="forest-open" href="{{joinPath}}" aria-controls="thiep" aria-label="Touch to bankai – {{open}}">
+      <a class="forest-open" href="{{joinPath}}" aria-controls="thiep" aria-label="{{open}}" data-t="open" data-t-attr="aria-label">
         <span class="forest-halo" aria-hidden="true"></span>
         <span class="iris" aria-hidden="true">
           <img class="iris-leaves" src="/assets/iris-leaves.webp" width="520" height="347" alt="">
@@ -72,52 +79,52 @@
           <img class="letter-logo" src="/assets/yushinkai-logo.png?v=2" alt="Yushinkai Kendo Team" width="147" height="64" loading="lazy">
           {{cardLanguages}}
         </div>
-        <h1 id="invite-title" tabindex="-1">{{greeting}}</h1>
+        <h1 id="invite-title" tabindex="-1" data-t="greeting">{{greeting}}</h1>
         <div class="invite-copy">
-          <p>{{thanks}}</p>
-          <p>{{wish}}</p>
-          <p class="invite-request">{{invitation}}</p>
+          <p data-t="thanks">{{thanks}}</p>
+          <p data-t="wish">{{wish}}</p>
+          <p class="invite-request" data-t="invitation">{{invitation}}</p>
         </div>
         <dl class="event">
-          <div><dt>{{when}}</dt><dd id="gio-tap"><time datetime="2026-12-31">{{date}}</time></dd></div>
+          <div><dt data-t="when">{{when}}</dt><dd id="gio-tap"><time datetime="2026-12-31" data-t="date">{{date}}</time></dd></div>
           <div>
-            <dt>{{where}}</dt>
-            <dd id="noi-tap"><a href="https://www.bing.com/maps/search?v=2&amp;pc=FACEBK&amp;mid=8100&amp;name=S%E1%BB%91+8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+Hanoi%2C+Vietnam&amp;mkt=en-US&amp;FORM=FBKPL1&amp;style=r&amp;q=8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+H%C3%A0+N%E1%BB%99i%2C+Vi%E1%BB%87t+Nam&amp;cp=21.042124%7E105.846530&amp;lvl=16" target="_blank" rel="noopener noreferrer">{{address}}</a></dd>
+            <dt data-t="where">{{where}}</dt>
+            <dd id="noi-tap"><a href="https://www.bing.com/maps/search?v=2&amp;pc=FACEBK&amp;mid=8100&amp;name=S%E1%BB%91+8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+Hanoi%2C+Vietnam&amp;mkt=en-US&amp;FORM=FBKPL1&amp;style=r&amp;q=8+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99%2C+Ba+%C4%90%C3%ACnh%2C+H%C3%A0+N%E1%BB%99i%2C+Vi%E1%BB%87t+Nam&amp;cp=21.042124%7E105.846530&amp;lvl=16" target="_blank" rel="noopener noreferrer" data-t="address">{{address}}</a></dd>
           </div>
         </dl>
         <form class="rsvp" id="rsvp">
-          <label for="ho-va-ten">{{fullName}}</label>
+          <label for="ho-va-ten" data-t="fullName">{{fullName}}</label>
           <div class="rsvp-row">
-            <input type="text" id="ho-va-ten" name="name" required maxlength="64" autocomplete="name" placeholder="{{nameHint}}">
-            <button type="submit">{{submit}}</button>
+            <input type="text" id="ho-va-ten" name="name" required maxlength="64" autocomplete="name" placeholder="{{nameHint}}" data-t="nameHint" data-t-attr="placeholder">
+            <button type="submit" data-t="submit">{{submit}}</button>
           </div>
           <p class="rsvp-status" role="status"></p>
         </form>
       </section>
 
       <section class="photo-pane" aria-labelledby="photo-title">
-        <h2 id="photo-title">{{album}}</h2>
-        <div class="gallery" hidden>
+        <h2 id="photo-title" data-t="album">{{album}}</h2>
+        <div class="gallery"{{galleryHidden}}>
           <div class="photo-media">
-            <button class="photo-timeline" type="button" aria-label="{{autoplay}}" aria-pressed="true">
+            <button class="photo-timeline" type="button" aria-label="{{autoplay}}" aria-pressed="true" data-t="autoplay" data-t-attr="aria-label" hidden>
               <span class="photo-timeline-track" aria-hidden="true"><span class="photo-timeline-fill"></span></span>
             </button>
-            <div class="photo-viewport" tabindex="0" role="region" aria-label="{{albumRegion}}">
+            <div class="photo-viewport" tabindex="0" role="region" aria-label="{{albumRegion}}" data-t="albumRegion" data-t-attr="aria-label">
               <div class="photo-track"></div>
             </div>
           </div>
           <div class="photo-footer">
             <div class="photo-caption"></div>
-            <div class="photo-controls" aria-label="{{albumControls}}">
+            <div class="photo-controls" aria-label="{{albumControls}}" data-t="albumControls" data-t-attr="aria-label" hidden>
               <div class="photo-controls-row">
-                <button type="button" class="gallery-step previous" aria-label="{{previous}}"></button>
+                <button type="button" class="gallery-step previous" aria-label="{{previous}}" data-t="previous" data-t-attr="aria-label"></button>
                 <span class="photo-count"></span>
-                <button type="button" class="gallery-step next" aria-label="{{next}}"></button>
+                <button type="button" class="gallery-step next" aria-label="{{next}}" data-t="next" data-t-attr="aria-label"></button>
               </div>
             </div>
           </div>
         </div>
-        <p class="no-photos" hidden>{{emptyAlbum}}</p>
+        <p class="no-photos" hidden data-t="emptyAlbum">{{emptyAlbum}}</p>
 {{#fallbackPhoto}}
         <noscript><figure class="static-photo"><img src="{{fallbackSrc}}" alt="{{fallbackAlt}}" width="854" height="480"><figcaption>{{fallbackCaption}}</figcaption></figure></noscript>
 {{/fallbackPhoto}}
@@ -127,18 +134,19 @@
       </section>
     </article>
     <figure class="kendo-sketch" id="kendo-sketch">
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="/assets/kendo-sketch-still.svg">
-        <img src="/assets/kendo-sketch-loop.svg" alt="{{kendoSketchAlt}}" width="600" height="252" loading="lazy" decoding="async">
+      <picture data-lazy-sketch>
+        <source media="(prefers-reduced-motion: reduce)" data-srcset="/assets/kendo-sketch-still.svg">
+        <img data-src="/assets/kendo-sketch-loop.svg" alt="{{kendoSketchAlt}}" width="600" height="252" decoding="async" data-t="kendoSketchAlt" data-t-attr="alt">
       </picture>
+      <noscript><img src="/assets/kendo-sketch-still.svg" alt="{{kendoSketchAlt}}" width="600" height="252" loading="lazy"></noscript>
     </figure>
     <dialog class="rsvp-dialog" aria-labelledby="rsvp-thank-you" aria-describedby="rsvp-thank-you-message rsvp-storage-note">
       <div class="rsvp-dialog-content">
         <span class="rsvp-dialog-mark" aria-hidden="true"></span>
-        <h2 id="rsvp-thank-you">{{confirmTitle}}</h2>
-        <p id="rsvp-thank-you-message">{{confirmMessage}}</p>
-        <p class="rsvp-storage-note" id="rsvp-storage-note" hidden>{{confirmLocal}}</p>
-        <form method="dialog"><button class="rsvp-close" autofocus>{{close}}</button></form>
+        <h2 id="rsvp-thank-you" data-t="confirmTitle">{{confirmTitle}}</h2>
+        <p id="rsvp-thank-you-message" data-t="confirmMessage">{{confirmMessage}}</p>
+        <p class="rsvp-storage-note" id="rsvp-storage-note" hidden data-t="confirmLocal">{{confirmLocal}}</p>
+        <form method="dialog"><button class="rsvp-close" autofocus data-t="close">{{close}}</button></form>
       </div>
     </dialog>
   </main>

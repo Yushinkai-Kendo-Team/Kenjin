@@ -14,6 +14,8 @@ Dữ liệu album nằm trong `dist/assets/content.js`. Bốn bản dịch nằm
 
 Album dành sẵn chỗ theo chú thích cao nhất và tự chuyển sau sáu giây khi ảnh đang hiển thị. Thanh ở mép dưới ảnh dùng chung đồng hồ với album và có thể chạm để giữ hoặc phát tiếp. Hỗ trợ nút trước/sau, phím mũi tên và thao tác vuốt. Chế độ giảm chuyển động mở thiệp ngay và mặc định tắt chuyển mùa lẫn tự chuyển ảnh.
 
+Trình chọn ngôn ngữ cập nhật nội dung trên trang và đưa URL mới vào lịch sử trình duyệt. Mỗi đường dẫn vẫn có sẵn bản HTML riêng để mở trực tiếp. Album và hoạt ảnh dưới thiệp chỉ bắt đầu tải khi người xem đến gần từng phần.
+
 Chạy `python teacher-invite/tools/render_kendo_loop.py` để tạo lại minh họa SVG nét mực tím dưới thiệp. Hai nhân vật luân phiên thực hiện bốn động tác trong một vòng lặp. Trình duyệt tải hình khi đến gần phần minh họa và dùng ảnh tĩnh ở chế độ giảm chuyển động.
 
 ## Xác nhận tham gia
@@ -37,7 +39,7 @@ Khi nối Google Sheets, máy chủ lưu tên dưới dạng văn bản và dùn
 
 - Logo chữ, dấu tròn, nền giấy, nét cọ và hoa diên vỹ ở mép thiệp lấy từ tài nguyên của [Cẩm nang Yushinkai trên Canva](https://www.canva.com/design/DAHX0XFM1vw/NpxONwsVpzU8CtqMPRo4jQ/edit). Favicon dùng dấu tròn trên nền tím mận.
 - Ảnh CLB có chú thích và nguồn ngay dưới ảnh trong album.
-- Cùng một góc máy được dựng thành bốn nền theo mùa bằng ImageGen, với WebP riêng cho máy tính và điện thoại. Các ảnh nằm trong `dist/assets/season-*.webp`. Nền mùa kế tiếp được tải trước trong lúc cảnh hiện tại hiển thị. Lớp ánh sáng và hạt thời tiết chuyển cùng nền.
+- Cùng một góc máy được dựng thành bốn nền theo mùa bằng ImageGen, với WebP riêng cho máy tính và điện thoại. Chạy `python teacher-invite/tools/render_light_assets.py` bằng Pillow có hỗ trợ AVIF để tạo bản nền nhẹ và nét cọ nhỏ cho điện thoại. Nền mùa kế tiếp được tải trước trong lúc cảnh hiện tại hiển thị. Lớp ánh sáng và hạt thời tiết chuyển cùng nền.
 - Ảnh lá, nụ, hoa hé và hoa nở được tạo bằng ImageGen. `python tools/render_bloom.py` (Pillow, NumPy, SciPy) dựng 36 khung chuyển động từ các tư thế gốc và xuất hai tệp WebP cho PC và điện thoại.
 - `python tools/render_iris_weather.py` (Pillow) vẽ tuyết đọng trên nụ và lá thành một tệp WebP. Lớp tuyết có mặt trên sáng và bóng lạnh ở cạnh dưới, lấy cảm hứng từ tuyết đọng trên mái nhà và mui xe. [Cách vẽ tuyết trên mái nhà](https://www.artsydee.com/winter-watercolor/) · [Ảnh tuyết trên xe](https://commons.wikimedia.org/wiki/File:Car_covered_in_snow,_2022-01-17.jpg)
 

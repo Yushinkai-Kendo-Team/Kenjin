@@ -6,6 +6,11 @@ const template = await readFile(new URL('../src/invitation.html', import.meta.ur
 const codes = Object.keys(locales);
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escape = text => text.replace(/[&<>"]/g, char => entities[char]);
+const clientLocales = Object.fromEntries(codes.map(code => [code, {
+  ...locales[code],
+  open: `Touch to bankai – ${locales[code].open}`,
+}]));
+const runtime = JSON.stringify(clientLocales).replace(/</g, '\\u003c');
 
 function route(code, join) {
   const segments = [code === 'vi' ? '' : code, join ? 'join' : ''].filter(Boolean);
@@ -30,7 +35,7 @@ ${links.join('\n')}
 }
 
 function render(code, join) {
-  const locale = locales[code];
+  const locale = clientLocales[code];
   const firstPhoto = photos[0];
   const fallback = firstPhoto && { ...firstPhoto, ...locale.photos?.[firstPhoto.src] };
   const values = Object.fromEntries(Object.entries(locale)
@@ -39,13 +44,14 @@ function render(code, join) {
   Object.assign(values, {
     lang: code,
     cardHidden: join ? '' : ' hidden',
+    galleryHidden: firstPhoto ? '' : ' hidden',
     joinPath: route(code, true),
     introLanguages: languagePicker(code, false),
     cardLanguages: languagePicker(code, true),
     fallbackSrc: escape(fallback?.src ?? ''),
     fallbackAlt: escape(fallback?.alt ?? ''),
     fallbackCaption: escape(fallback?.title ?? ''),
-    runtime: JSON.stringify({ rsvp: locale.rsvp, photos: locale.photos }).replace(/</g, '\\u003c'),
+    runtime,
   });
   const sections = {
     intro: !join,
