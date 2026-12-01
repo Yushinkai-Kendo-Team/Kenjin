@@ -230,6 +230,9 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   pointer-events: none;
 }
 .fold-card {
+  --card-paper:
+    url('./paper-grain.png') 0 0 / 288px repeat,
+    url('./handbook-paper.webp') center / cover no-repeat #eee7dc;
   position: relative;
   width: min(100%, 1560px);
   display: grid;
@@ -240,9 +243,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
     0 1px #e5d7c6, 0 2px #cabaad, 0 3px #a68f8059,
     0 5px 9px #58433829, 0 22px 42px -9px #4d354e52;
   overflow: hidden;
-  background:
-    url('./paper-grain.png') 0 0 / 288px repeat,
-    url('./handbook-paper.webp') center / cover no-repeat #eee7dc;
+  background: var(--card-paper);
   transform-origin: 41% center;
 }
 .is-revealing .fold-card { animation: fold-reveal 850ms cubic-bezier(.19, .76, .23, 1) both; }
@@ -451,16 +452,21 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   .invite-shell { padding: .7rem .55rem 1.1rem; }
   .fold-card {
     grid-template-columns: minmax(0, 1fr);
-    background-position: 0 0, right 30% bottom;
+    gap: .55rem;
+    overflow: visible;
+    border: 0;
+    background: none;
+    box-shadow: none;
   }
-  .letter-pane {
-    background: linear-gradient(0deg, #604a3d26, #6653430d 9px, transparent 29px);
-    border-right: 0;
-    border-bottom: 1px solid #866f6459;
+  .letter-pane, .photo-pane {
+    overflow: hidden;
+    border: 1px solid #9e88754d;
+    border-radius: 4px;
+    background: var(--card-paper);
+    box-shadow: inset 0 1px #fffdf47d, 0 1px #dccdbf, 0 3px 7px #4d354e26;
   }
   .letter-logo { width: 106px; margin-bottom: 1.15rem; }
   .letter-pane h1 { font-size: clamp(2.04rem, 7.8vw, 2.68rem); }
-  .photo-pane { background: linear-gradient(180deg, #715a4915, transparent 24px); }
   .photo-pane h2 { font-size: clamp(2rem, 7.5vw, 3.05rem); }
   .photo-pane::before { background-size: 185px auto; background-position: right -52px top -75px; }
   .rsvp input, .rsvp button { min-height: 44px; }
