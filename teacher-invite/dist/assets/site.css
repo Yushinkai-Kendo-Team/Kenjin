@@ -319,16 +319,19 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   --card-paper:
     url('./paper-grain.png') 0 0 / 288px repeat,
     url('./handbook-paper.webp') center / cover no-repeat #eee7dc;
+  --invite-top: clamp(.85rem, 1.8vw, 2.5rem);
+  --invite-bottom: var(--invite-top);
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  font-family: var(--serif);
+  background: #dbcec6;
   min-height: 100svh;
   display: grid;
+  grid-template-rows: minmax(calc(100svh - var(--invite-top) - var(--invite-bottom)), auto) auto;
   align-items: center;
   justify-items: center;
-  font-family: var(--serif);
-  padding: clamp(.85rem, 1.8vw, 2.5rem) clamp(.7rem, 1.65vw, 2.1rem);
-  background: #dbcec6;
+  padding: var(--invite-top) clamp(.7rem, 1.65vw, 2.1rem) var(--invite-bottom);
 }
 .invite-shell::after {
   content: '';
@@ -374,6 +377,16 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 }
 .fold-card::after { content: ''; }
 .is-revealing .fold-card { animation: fold-reveal 850ms cubic-bezier(.19, .76, .23, 1) both; }
+.kendo-sketch {
+  width: min(100% - 2rem, 43rem);
+  min-width: 0;
+  margin: var(--invite-bottom) 0 clamp(2.25rem, 7vw, 5rem);
+  border-block: 1px solid #8f709d40;
+  padding: clamp(.2rem, 1.3vw, .8rem) 0;
+  background: radial-gradient(ellipse at 50% 46%, #faf2ef8c, #f5ede94f 64%, transparent 100%);
+}
+.kendo-sketch picture { display: block; aspect-ratio: 600 / 252; content-visibility: auto; }
+.kendo-sketch img { width: 100%; height: auto; }
 @keyframes fold-reveal {
   0% { opacity: 0; transform: perspective(1500px) translateY(32px) scale(.94) rotateY(-13deg); }
   100% { opacity: 1; transform: perspective(1500px); }
@@ -628,7 +641,8 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   .forest-open { width: clamp(218px, 74vw, 332px); align-self: center; }
   .iris { max-width: 42svh; }
   .iris-flower { filter: var(--flower-light); }
-  .invite-shell { padding: .7rem .55rem 1.1rem; }
+  .invite-shell { --invite-top: .7rem; --invite-bottom: 1.1rem; padding-inline: .55rem; }
+  .kendo-sketch { width: calc(100% - .4rem); }
   .fold-card {
     grid-template-columns: minmax(0, 1fr);
     gap: .55rem;

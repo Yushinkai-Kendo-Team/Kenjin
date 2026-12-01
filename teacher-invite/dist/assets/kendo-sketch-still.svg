@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 252">
+<style>
+  .kendoka { --ink:#805094; --soft:#bea1c7; --wash:#ab7cb850; --shade:#d3b6d8; --paper:#f8eff5; }
+  .partner { --ink:#70609a; --soft:#b2a8ce; --wash:#9e8bbb53; --shade:#c7bedb; --paper:#f2edf5; }
+  path { stroke-linecap:round; stroke-linejoin:round; }
+  .cloth, .shade, .plate, .visage { stroke:var(--ink); stroke-width:1.6; }
+  .cloth, .visage { fill:var(--paper); }
+  .shade { fill:var(--shade); }
+  .plate { fill:var(--soft); }
+  .visage { fill:#f6edf2; stroke-width:1.8; }
+  .wash { fill:var(--wash); }
+  .line, .dry, .grid, .bamboo, .slat, .binding, .guard, .motion { fill:none; stroke:var(--ink); }
+  .line { stroke-width:.95; opacity:.83; }
+  .dry { stroke-width:.64; opacity:.66; }
+  .grid { stroke-width:1.14; }
+  .bamboo { stroke:#996e9d; stroke-width:3.1; }
+  .slat { stroke:#f9e7cb; stroke-width:.76; opacity:.88; }
+  .binding { stroke-width:3.55; }
+  .guard { stroke-width:2; }
+  .motion { stroke:#b181b2; stroke-width:2; }
+  text { fill:#623d70; font:600 20px Georgia,serif; letter-spacing:1px; }
+</style>
+
+<g fill="none" stroke="#a581b2" stroke-linecap="round">
+  <path d="M69 213C155 206 394 213 528 210M93 216q75-2 139-1m133 3q80-3 128-2" opacity=".26"/>
+  <path d="M110 205q35-3 99-2m185 3q40-2 90-1" opacity=".23" stroke-width="2"/>
+  <path d="M38 154q9-13 19-10-6 9-19 10m478-65q-5-11-15-10 2 8 15 10m-24 71q5-14 18-13-6 10-18 13" opacity=".36"/>
+</g>
+<g fill="#be94c3" opacity=".41">
+  <path d="M38 154q13-11 19-10-2 6-19 10m478-65q-5-8-15-10 3 6 15 10m-24 71q6-12 18-13-3 7-18 13"/>
+</g>
+<g fill="#895791" opacity=".36"><circle cx="69" cy="172" r="1.3"/><circle cx="532" cy="110" r="1"/><circle cx="480" cy="54" r=".9"/></g>
+
+
+<g class="kendoka">
+<path class="shade" d="M122 199Q120 204 123 207Q129 208 139 206L140 203L131 199Z"></path>
+<path class="cloth" d="M178 199Q175 206 180 207Q189 208 197 206Q199 204 195 202L186 198Z"></path>
+<path class="cloth" d="M139 123Q158 119 175 124C176 153 188 186 194 204Q185 207 177 203Q166 196 159 196Q152 201 137 204Q123 208 116 201C127 182 138 156 139 123Z"></path>
+<path class="wash" d="M144 136Q149 175 127 200Q139 204 159 196Q154 163 155 134Z"></path>
+<path class="wash" d="M168 138Q173 160 183 200L191 202Q182 177 172 135Z"></path>
+<path class="line" d="M146 140Q144 170 123 199M154 144Q153 175 150 195M163 145Q167 175 179 200M171 141Q174 170 187 200"></path>
+<path class="dry" d="M119 199Q126 205 132 203M183 202L190 203M142 157L141 165M172 159L175 167"></path>
+<path class="cloth" d="M147 74Q137 78 135 87Q140 108 137 125Q158 131 177 124Q181 99 175 84Q168 72 147 74Z"></path>
+<path class="wash" d="M138 88Q141 104 141 123L149 126Q149 105 146 86Z"></path>
+<path class="line" d="M149 76L163 92L172 78M144 85l6 14m-13 1 4 10m16-32 6 8"></path>
+<path class="plate" d="M148 95Q161 100 174 91Q179 104 175 121Q158 128 142 122Q142 107 148 95Z"></path>
+<path class="line" d="M146 103Q159 108 175 100M143 119Q158 124 174 118"></path>
+<path class="shade" d="M138 122Q158 127 177 122L176 135Q158 140 139 135Z"></path>
+<path class="cloth" d="M142 134Q150 137 154 137L151 157Q144 160 135 156ZM162 138L174 134Q178 146 181 155Q172 160 166 158Z"></path>
+<path class="plate" d="M152 138Q158 141 164 137L166 161Q158 165 150 161Z"></path>
+<path class="line" d="M155 146l6-1m-5 5 4-1m-3 5 3-1M141 150l-2 3m35-4 2 3"></path>
+<path class="shade" d="M171 80Q182 83 187 96Q183 138.31 185.24 138.41L190.22 147.14Q186 116 177 112Q171 102 168 90Z"></path>
+<g transform="translate(162 66)">
+
+<path class="shade" d="M-10-15Q-21-7-21 13L-18 31Q-11 30-5 20L2 11Z"/>
+<path class="cloth" d="M-20-9Q-23-23-12-32Q1-41 16-30Q26-24 24-10L20 1Q17 8 9 12Q4 18 8 23L-5 24Q-9 12-14 7Q-20 3-20-9Z"/>
+<path class="shade" d="M-22-11Q-18-6-13-9Q-15 12-20 27L-26 24Q-20 8-22-11Z"/>
+<path class="line" d="M-19-20Q-12-24-9-35M-19-15Q-12-18-9-21M-19 5Q-18 15-23 23M-8 8Q-7 15-3 19"/>
+<path class="visage" d="M-7-24Q2-36 15-29Q24-24 22-12Q21 1 12 5Q3 5-6-4Q-12-9-7-24Z"/>
+<path class="grid" d="M-7-23Q8-20 19-25M-8-19Q8-17 22-20M-8-15Q8-13 22-16M-8-11Q6-9 21-12M-6-7Q7-5 20-8M-2-3Q8-1 17-3M9-31Q12-15 9 3"/>
+<path class="plate" d="M3 5Q10 8 16 4L13 16Q9 19 4 16Z"/>
+<path class="line" d="M5 10q4 2 8-1M-15-26l3-2m-5 7 2-1m-3 8 2-1"/>
+</g>
+<path class="bamboo" d="M174.99 147.35L281.87 99.77"></path>
+<path class="slat" d="M206.7 132.53L278.87 100.39"></path>
+<path class="binding" d="M174.99 147.35L200.57 135.97M277.31 101.8L281.87 99.77"></path>
+<path class="line" d="M207.06 130.89L208.69 134.54M258.3 108.29L259.77 111.58"></path>
+<path class="cloth" d="M151 81Q164 83 169 93Q191.53 127.95 194.47 132.11L197.63 141.65Q178 128 164 118Q152 104 149 96Z"></path>
+<path class="line" d="M155 95Q164 100 164 108M166 109Q188.49 145.72 194.89 142.87"></path>
+<path class="plate" d="M177.83 143.9Q177.22 137.61 183.1 136.08L188.38 138.11L190.73 145.82Q186.46 151 180.27 149.38Z"></path>
+<path class="plate" d="M189.3 137.7Q189.19 130.08 196.4 129.06Q201.27 130.18 204.12 136.57Q203.41 142.36 198.44 143.48L193.06 143.69Z"></path>
+<path class="line" d="M195.39 131.71L197.93 134.95M181.18 139.13L183.72 142.37"></path>
+<path class="guard" d="M203.77 128.41Q207.88 132.71 208.33 138.64"></path>
+</g>
+<g class="partner" transform="translate(600 0) scale(-1 1)">
+<path class="shade" d="M125 199Q123 204 126 207Q132 208 142 206L143 203L134 199Z"></path>
+<path class="cloth" d="M178 199Q175 206 180 207Q189 208 197 206Q199 204 195 202L186 198Z"></path>
+<path class="cloth" d="M139 123Q158 119 175 124C176 153 188 186 194 204Q185 207 177 203Q166 196 159 196Q152 201 140 204Q126 208 119 201C130 182 138 156 139 123Z"></path>
+<path class="wash" d="M144 136Q149 175 130 200Q142 204 159 196Q154 163 155 134Z"></path>
+<path class="wash" d="M168 138Q173 160 183 200L191 202Q182 177 172 135Z"></path>
+<path class="line" d="M146 140Q144 170 126 199M154 144Q153 175 150 195M163 145Q167 175 179 200M171 141Q174 170 187 200"></path>
+<path class="dry" d="M122 199Q129 205 135 203M183 202L190 203M142 157L141 165M172 159L175 167"></path>
+<path class="cloth" d="M147 74Q137 78 135 87Q140 108 137 125Q158 131 177 124Q181 99 175 84Q168 72 147 74Z"></path>
+<path class="wash" d="M138 88Q141 104 141 123L149 126Q149 105 146 86Z"></path>
+<path class="line" d="M149 76L163 92L172 78M144 85l6 14m-13 1 4 10m16-32 6 8"></path>
+<path class="plate" d="M148 95Q161 100 174 91Q179 104 175 121Q158 128 142 122Q142 107 148 95Z"></path>
+<path class="line" d="M146 103Q159 108 175 100M143 119Q158 124 174 118"></path>
+<path class="shade" d="M138 122Q158 127 177 122L176 135Q158 140 139 135Z"></path>
+<path class="cloth" d="M142 134Q150 137 154 137L151 157Q144 160 135 156ZM162 138L174 134Q178 146 181 155Q172 160 166 158Z"></path>
+<path class="plate" d="M152 138Q158 141 164 137L166 161Q158 165 150 161Z"></path>
+<path class="line" d="M155 146l6-1m-5 5 4-1m-3 5 3-1M141 150l-2 3m35-4 2 3"></path>
+<path class="shade" d="M171 80Q182 83 187 96Q181.01 137.41 183.23 137.66L187.59 146.72Q186 116 177 112Q171 102 168 90Z"></path>
+<g transform="translate(162 66)">
+
+<path class="shade" d="M-10-15Q-21-7-21 13L-18 31Q-11 30-5 20L2 11Z"/>
+<path class="cloth" d="M-20-9Q-23-23-12-32Q1-41 16-30Q26-24 24-10L20 1Q17 8 9 12Q4 18 8 23L-5 24Q-9 12-14 7Q-20 3-20-9Z"/>
+<path class="shade" d="M-22-11Q-18-6-13-9Q-15 12-20 27L-26 24Q-20 8-22-11Z"/>
+<path class="line" d="M-19-20Q-12-24-9-35M-19-15Q-12-18-9-21M-19 5Q-18 15-23 23M-8 8Q-7 15-3 19"/>
+<path class="visage" d="M-7-24Q2-36 15-29Q24-24 22-12Q21 1 12 5Q3 5-6-4Q-12-9-7-24Z"/>
+<path class="grid" d="M-7-23Q8-20 19-25M-8-19Q8-17 22-20M-8-15Q8-13 22-16M-8-11Q6-9 21-12M-6-7Q7-5 20-8M-2-3Q8-1 17-3M9-31Q12-15 9 3"/>
+<path class="plate" d="M3 5Q10 8 16 4L13 16Q9 19 4 16Z"/>
+<path class="line" d="M5 10q4 2 8-1M-15-26l3-2m-5 7 2-1m-3 8 2-1"/>
+</g>
+<path class="bamboo" d="M172.39 145.87L282.33 105.85"></path>
+<path class="slat" d="M205.05 133.28L279.29 106.27"></path>
+<path class="binding" d="M172.39 145.87L198.7 136.29M277.63 107.56L282.33 105.85"></path>
+<path class="line" d="M205.53 131.67L206.9 135.43M258.22 112.71L259.45 116.09"></path>
+<path class="cloth" d="M151 81Q164 83 169 93Q190.24 127.66 192.89 132.02L195.37 141.76Q178 128 164 118Q152 104 149 96Z"></path>
+<path class="line" d="M155 95Q164 100 164 108M166 109Q185.97 145.18 192.55 142.78"></path>
+<path class="plate" d="M175.46 142.62Q175.29 136.3 181.27 135.18L186.4 137.58L188.19 145.43Q183.58 150.31 177.51 148.26Z"></path>
+<path class="plate" d="M187.34 137.23Q187.76 129.63 195.02 129.11Q199.81 130.57 202.2 137.14Q201.09 142.87 196.05 143.64L190.67 143.47Z"></path>
+<path class="line" d="M193.83 131.68L196.14 135.09M179.13 138.09L181.44 141.51"></path>
+<path class="guard" d="M202.42 128.98Q206.22 133.55 206.25 139.5"></path>
+</g>
+<text x="300" y="240" text-anchor="middle" opacity="1">Chisai Men</text>
+</svg>

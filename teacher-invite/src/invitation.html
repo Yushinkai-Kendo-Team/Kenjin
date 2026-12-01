@@ -12,7 +12,7 @@
   <link rel="preload" href="/assets/fonts/cormorant-intro-italic.woff2" as="font" type="font/woff2" crossorigin>
 {{/introFonts}}
   <link rel="stylesheet" href="/assets/fonts.css?v=4">
-  <link rel="stylesheet" href="/assets/site.css?v=14">
+  <link rel="stylesheet" href="/assets/site.css?v=15">
   <script type="module" src="/assets/site.js?v=8"></script>
   <script type="application/json" id="invitation-copy">{{runtime}}</script>
   <noscript><style>.rsvp, .photo-controls { display: none !important }</style></noscript>
@@ -126,6 +126,12 @@
 {{/fallbackEmpty}}
       </section>
     </article>
+    <figure class="kendo-sketch" id="kendo-sketch">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="/assets/kendo-sketch-still.svg">
+        <img src="/assets/kendo-sketch-loop.svg" alt="{{kendoSketchAlt}}" width="600" height="252" loading="lazy" decoding="async">
+      </picture>
+    </figure>
     <dialog class="rsvp-dialog" aria-labelledby="rsvp-thank-you" aria-describedby="rsvp-thank-you-message rsvp-storage-note">
       <div class="rsvp-dialog-content">
         <span class="rsvp-dialog-mark" aria-hidden="true"></span>

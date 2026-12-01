@@ -14,6 +14,8 @@ Dữ liệu album nằm trong `dist/assets/content.js`. Bốn bản dịch nằm
 
 Album dành sẵn chỗ theo chú thích cao nhất và tự chuyển sau sáu giây khi ảnh đang hiển thị. Thanh ở mép dưới ảnh dùng chung đồng hồ với album và có thể chạm để giữ hoặc phát tiếp. Hỗ trợ nút trước/sau, phím mũi tên và thao tác vuốt. Chế độ giảm chuyển động mở thiệp ngay và mặc định tắt chuyển mùa lẫn tự chuyển ảnh.
 
+Chạy `python teacher-invite/tools/render_kendo_loop.py` để tạo lại minh họa SVG nét mực tím dưới thiệp. Hai nhân vật luân phiên thực hiện bốn động tác trong một vòng lặp. Trình duyệt tải hình khi đến gần phần minh họa và dùng ảnh tĩnh ở chế độ giảm chuyển động.
+
 ## Xác nhận tham gia
 
 Popup cảm ơn xuất hiện sau khi lưu xác nhận thành công. Khi `rsvpEndpoint` để trống, nút **Tôi sẽ tham gia** lưu xác nhận trong trình duyệt và popup ghi rõ nơi lưu. Khi tích hợp Google Sheets, đặt `rsvpEndpoint` thành URL API tiếp nhận xác nhận, chẳng hạn `/api/rsvp` trên cùng tên miền. API ghi dữ liệu vào bảng rồi trả HTTP 2xx với JSON `{"ok":true}`.

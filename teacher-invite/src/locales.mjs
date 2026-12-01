@@ -37,6 +37,7 @@ export const locales = {
     previous: 'Ảnh trước',
     next: 'Ảnh tiếp',
     emptyAlbum: 'CLB sẽ bổ sung ảnh tại đây.',
+    kendoSketchAlt: 'Hai kendoka nét mực tím minh họa Chisai Men, Chisai Kote, Kaeshi Dō và Tsuki.',
   },
   en: {
     name: 'English',
@@ -76,6 +77,7 @@ export const locales = {
     previous: 'Previous photo',
     next: 'Next photo',
     emptyAlbum: 'More club photos will be added here.',
+    kendoSketchAlt: 'Two kendoka drawn in purple ink illustrate Chisai Men, Chisai Kote, Kaeshi Dō and Tsuki.',
     photos: {
       '/assets/yushinkai-dojo.webp': {
         alt: 'Two kendoka in armor face each other on the Yushinkai dojo floor.',
@@ -133,6 +135,7 @@ export const locales = {
     previous: '前の写真',
     next: '次の写真',
     emptyAlbum: 'こちらに写真を追加する予定です。',
+    kendoSketchAlt: '紫の墨で描いた二人の剣士による、小さく打つ面と小手、返し胴、突きのイラスト。',
     photos: {
       '/assets/yushinkai-dojo.webp': {
         alt: '勇信会の道場で、防具を着けた二人が向かい合っている様子。',
@@ -190,6 +193,7 @@ export const locales = {
     previous: '이전 사진',
     next: '다음 사진',
     emptyAlbum: '이곳에 도장 사진이 추가될 예정입니다.',
+    kendoSketchAlt: '보라색 먹으로 그린 두 검도 선수가 작은 머리, 작은 손목, 받아 허리, 찌름을 보여 주는 그림.',
     photos: {
       '/assets/yushinkai-dojo.webp': {
         alt: '유신카이 도장에서 호구를 착용한 두 사람이 마주 서 있는 모습.',
