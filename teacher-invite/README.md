@@ -39,7 +39,7 @@ Khi nối Google Sheets, máy chủ lưu tên dưới dạng văn bản và dùn
 
 - Logo chữ, dấu tròn, nền giấy, nét cọ và hoa diên vỹ ở mép thiệp lấy từ tài nguyên của [Cẩm nang Yushinkai trên Canva](https://www.canva.com/design/DAHX0XFM1vw/NpxONwsVpzU8CtqMPRo4jQ/edit). Favicon dùng dấu tròn trên nền tím mận.
 - Ảnh CLB có chú thích và nguồn ngay dưới ảnh trong album.
-- Cùng một góc máy được dựng thành bốn nền theo mùa bằng ImageGen, với WebP riêng cho máy tính và điện thoại. Chạy `python teacher-invite/tools/render_light_assets.py` bằng Pillow có hỗ trợ AVIF để tạo bản nền nhẹ và nét cọ nhỏ cho điện thoại. Nền mùa kế tiếp được tải trước trong lúc cảnh hiện tại hiển thị. Lớp ánh sáng và hạt thời tiết chuyển cùng nền.
+- Cùng một góc máy được dựng thành bốn nền theo mùa bằng ImageGen, với WebP riêng cho máy tính và điện thoại. Chạy `python teacher-invite/tools/render_light_assets.py` bằng Pillow có hỗ trợ AVIF để tạo bản nền nhẹ, hạt giấy và nét cọ nhỏ cho điện thoại. Nền mùa kế tiếp được tải trước trong lúc cảnh hiện tại hiển thị. Lớp ánh sáng và hạt thời tiết chuyển cùng nền.
 - Ảnh lá, nụ, hoa hé và hoa nở được tạo bằng ImageGen. `python tools/render_bloom.py` (Pillow, NumPy, SciPy) dựng 36 khung chuyển động từ các tư thế gốc và xuất hai tệp WebP cho PC và điện thoại.
 - `python tools/render_iris_weather.py` (Pillow) vẽ tuyết đọng trên nụ và lá thành một tệp WebP. Lớp tuyết có mặt trên sáng và bóng lạnh ở cạnh dưới, lấy cảm hứng từ tuyết đọng trên mái nhà và mui xe. [Cách vẽ tuyết trên mái nhà](https://www.artsydee.com/winter-watercolor/) · [Ảnh tuyết trên xe](https://commons.wikimedia.org/wiki/File:Car_covered_in_snow,_2022-01-17.jpg)
 

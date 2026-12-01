@@ -19,3 +19,8 @@ with Image.open(ASSETS / 'handbook-brush-complete.webp') as picture:
     output = ASSETS / 'handbook-brush-mobile.webp'
     brush.save(output, quality=74, alpha_quality=87, method=6)
     print(f'{output.name}: {output.stat().st_size:,} bytes')
+
+with Image.open(ASSETS / 'paper-grain.png') as grain:
+    output = ASSETS / 'paper-grain.avif'
+    grain.convert('RGBA').save(output, quality=55, speed=6)
+    print(f'{output.name}: {output.stat().st_size:,} bytes')
