@@ -1,5 +1,5 @@
 import { invitation, photos, rsvpEndpoint } from './content.js';
-import { initSeasons } from './seasons.js?v=4';
+import { initSeasons } from './seasons.js?v=5';
 import { initBloom } from './bloom.js?v=4';
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');

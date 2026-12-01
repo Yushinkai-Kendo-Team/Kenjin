@@ -12,6 +12,7 @@ export function initSeasons(forest, motion) {
   let fadeTimer;
   let request = 0;
   let stopped = false;
+  let introReady = false;
   const plates = new Map([[current, Promise.resolve(active)]]);
 
   function loadPlate(season) {
@@ -21,7 +22,7 @@ export function initSeasons(forest, motion) {
       picture.setAttribute('aria-hidden', 'true');
       picture.innerHTML = `
         <source media="(max-width: 650px)" srcset="/assets/season-${season}-mobile.webp">
-        <img src="/assets/season-${season}.webp" alt="" width="1350" height="900">
+        <img src="/assets/season-${season}.webp" alt="" width="1350" height="900" fetchpriority="low">
       `;
       backdrop.append(picture);
       const loading = picture.querySelector('img').decode().then(() => picture, () => {
@@ -36,11 +37,10 @@ export function initSeasons(forest, motion) {
 
   function schedule() {
     clearTimeout(cycleTimer);
-    if (stopped || motion.matches || document.hidden) return;
-    cycleTimer = window.setTimeout(() => {
-      const next = seasons[(seasons.indexOf(current) + 1) % seasons.length];
-      change(next);
-    }, seasonDuration);
+    if (!introReady || stopped || motion.matches || document.hidden) return;
+    const next = seasons[(seasons.indexOf(current) + 1) % seasons.length];
+    cycleTimer = window.setTimeout(() => change(next), seasonDuration);
+    loadPlate(next);
   }
 
   async function change(season) {
@@ -69,13 +69,21 @@ export function initSeasons(forest, motion) {
   }
 
   function updateMotion() {
-    weather.run(!stopped && !motion.matches && !document.hidden);
+    const running = !stopped && !motion.matches && !document.hidden;
+    if (!running) request++;
+    weather.run(running);
     schedule();
   }
 
   document.addEventListener('visibilitychange', updateMotion);
   motion.addEventListener('change', updateMotion);
   updateMotion();
+  active.querySelector('img').decode().catch(() => {}).then(() => {
+    window.requestAnimationFrame(() => {
+      introReady = true;
+      schedule();
+    });
+  });
 
   return {
     bloom() {
@@ -85,7 +93,9 @@ export function initSeasons(forest, motion) {
     },
     stop() {
       stopped = true;
+      request++;
       clearTimeout(cycleTimer);
+      clearTimeout(fadeTimer);
       weather.run(false);
       document.removeEventListener('visibilitychange', updateMotion);
       motion.removeEventListener('change', updateMotion);

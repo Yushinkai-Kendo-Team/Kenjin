@@ -51,7 +51,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 .season-plate { position: absolute; inset: 0; opacity: 0; }
 .season-plate.is-outgoing { z-index: 0; opacity: 1; }
 .season-plate.is-active { z-index: 1; opacity: 1; }
-.season-plate.is-entering { animation: season-crossfade 960ms ease-in-out both; }
+.season-plate.is-entering { animation: season-crossfade 960ms ease-out both; }
 .season-weather { width: 100%; height: 100%; }
 .season-light span { position: absolute; inset: 0; opacity: 0; transition: opacity 850ms ease-in-out; }
 .season-light [data-light="spring"] { background: radial-gradient(ellipse at 77% 16%, #fff2c44f, #d8e99a12 47%, transparent 70%); }
