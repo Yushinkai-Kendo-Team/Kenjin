@@ -349,12 +349,11 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 .event dd { font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .event a { color: var(--lilac-ink); text-underline-offset: 3px; }
 .rsvp label { display: block; margin-bottom: .4rem; font: 700 .875rem/1.2 var(--sans); }
-.rsvp-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: .45rem; }
+.rsvp-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
 .rsvp input {
   flex: 1 1 7.8rem;
   min-width: 0;
-  width: 100%;
-  min-height: 43px;
+  min-height: 46px;
   border: 1px solid #bca1c7;
   border-radius: 4px;
   padding: .55rem .65rem;
@@ -364,14 +363,14 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 }
 .rsvp input::placeholder { color: #706177; opacity: 1; font: 400 .88rem var(--sans); }
 .rsvp button {
-  flex: 1 0 auto;
-  min-height: 43px;
+  flex: 0 0 auto;
+  min-height: 38px;
   border: 1px solid transparent;
   border-radius: 4px;
-  padding: .45rem .79rem;
+  padding: .4rem .6rem;
   color: #fff5fd;
   background: var(--plum-ink);
-  font: 700 .875rem/1.2 var(--sans);
+  font: 700 .8125rem/1.2 var(--sans);
   white-space: nowrap;
 }
 .rsvp button:not(:disabled):hover { background: #41204c; }
@@ -535,7 +534,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   .letter-pane h1 { font-size: clamp(2.04rem, 7.8vw, 2.68rem); }
   .photo-pane h2 { font-size: clamp(2rem, 7.5vw, 3.05rem); }
   .photo-pane::before { background-size: 176px auto; background-position: right -43px top -80px; }
-  .rsvp input, .rsvp button { min-height: 44px; }
+  .rsvp button { min-height: 44px; }
   .gallery-step { width: 44px; height: 44px; }
 }
 
