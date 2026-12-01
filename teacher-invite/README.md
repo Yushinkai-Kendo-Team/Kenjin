@@ -14,9 +14,19 @@ Dữ liệu album nằm trong `dist/assets/content.js`. Bốn bản dịch nằm
 
 Album dành sẵn chỗ theo chú thích cao nhất và tự chuyển sau sáu giây khi ảnh đang hiển thị. Thanh ở mép dưới ảnh dùng chung đồng hồ với album và có thể chạm để giữ hoặc phát tiếp. Hỗ trợ nút trước/sau, phím mũi tên và thao tác vuốt. Chế độ giảm chuyển động mở thiệp ngay và mặc định tắt chuyển mùa lẫn tự chuyển ảnh.
 
-Trình chọn ngôn ngữ cập nhật nội dung trên trang và đưa URL mới vào lịch sử trình duyệt. Mỗi đường dẫn vẫn có sẵn bản HTML riêng để mở trực tiếp. Album và hoạt ảnh dưới thiệp chỉ bắt đầu tải khi người xem đến gần từng phần.
+Trình chọn ngôn ngữ cập nhật nội dung trên trang và đưa URL mới vào lịch sử trình duyệt. Mỗi đường dẫn vẫn có sẵn bản HTML riêng để mở trực tiếp. Album bắt đầu tải khi người xem cuộn đến gần.
 
-Chạy `python teacher-invite/tools/render_kendo_loop.py` để tạo lại minh họa SVG nét mực tím dưới thiệp. Hai nhân vật luân phiên thực hiện bốn động tác trong một vòng lặp. Trình duyệt tải hình khi đến gần phần minh họa và dùng ảnh tĩnh ở chế độ giảm chuyển động.
+### Bản xem trước minh họa Kendo
+
+Bản minh họa dùng thư mục local `preview/`. Cloudflare Pages triển khai từ `dist/`.
+
+```powershell
+node teacher-invite/tools/build-invitation.mjs --preview
+python teacher-invite/tools/render_kendo_loop.py
+python -m http.server 4177 --bind 127.0.0.1 --directory teacher-invite/preview
+```
+
+Mở [minh họa bên dưới thiệp](http://127.0.0.1:4177/join/#kendo-sketch). Trình duyệt tải minh họa khi cuộn đến gần và dùng ảnh tĩnh ở chế độ giảm chuyển động.
 
 ## Xác nhận tham gia
 

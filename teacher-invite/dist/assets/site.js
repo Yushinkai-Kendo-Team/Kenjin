@@ -361,12 +361,14 @@ loadNearViewport(gallery.closest('.photo-pane'), '220px', () => {
   translateGallery = initGallery(gallery);
 });
 const sketch = document.querySelector('[data-lazy-sketch]');
-loadNearViewport(sketch, '48px', () => {
-  const source = sketch.querySelector('source');
-  const image = sketch.querySelector('img');
-  source.srcset = source.dataset.srcset;
-  image.src = image.dataset.src;
-});
+if (sketch) {
+  loadNearViewport(sketch, '48px', () => {
+    const source = sketch.querySelector('source');
+    const image = sketch.querySelector('img');
+    source.srcset = source.dataset.srcset;
+    image.src = image.dataset.src;
+  });
+}
 
 const languageSwitches = [...document.querySelectorAll('.language-switch')];
 const translatedElements = [...document.querySelectorAll('[data-t]')];

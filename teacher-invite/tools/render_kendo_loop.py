@@ -5,7 +5,7 @@ from math import cos, radians, sin
 from pathlib import Path
 
 
-ASSETS = Path(__file__).resolve().parents[1] / 'dist' / 'assets'
+ASSETS = Path(__file__).resolve().parents[1] / 'preview' / 'assets'
 WIDTH, HEIGHT = 600, 252
 GROUND = 207
 ACT_DURATION = 2.65
@@ -256,6 +256,7 @@ def draw(animated):
 
 
 if __name__ == '__main__':
+    ASSETS.mkdir(parents=True, exist_ok=True)
     for filename, animated in (('kendo-sketch-loop.svg', True), ('kendo-sketch-still.svg', False)):
         output = ASSETS / filename
         output.write_text(draw(animated), encoding='utf-8', newline='\n')

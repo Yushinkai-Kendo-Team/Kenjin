@@ -1,3 +1,5 @@
+export const japaneseQuote = ['千日の稽古を鍛とし、', '萬日の稽古を錬とす。'];
+
 export const locales = {
   vi: {
     name: 'Tiếng Việt',
@@ -101,8 +103,8 @@ export const locales = {
     name: '日本語',
     language: '言語を切り替える',
     description: '勇信会剣道チームの稽古へのご招待。',
-    quoteFirst: '千日の稽古で鍛え、',
-    quoteSecond: '万日の稽古で練り上げる。',
+    quoteFirst: japaneseQuote[0],
+    quoteSecond: japaneseQuote[1],
     quoteBook: '五輪書',
     quotePage: '・水之巻・38頁',
     open: '招待状を開く',

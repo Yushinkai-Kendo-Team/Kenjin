@@ -190,6 +190,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   text-shadow: 0 2px 8px #101913;
 }
 .quote-japanese span { white-space: nowrap; }
+html:lang(ja) .quote-japanese { display: none; }
 .quote-source { margin-top: .68rem; font: 500 .84rem/1.5 var(--sans); color: #f4e9f1; }
 .quote-source a { color: inherit; text-underline-offset: 4px; text-decoration-color: #f4e9f196; }
 .quote-source a:hover { text-decoration-color: currentColor; }

@@ -1,8 +1,10 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { photos } from '../dist/assets/content.js';
-import { locales } from '../src/locales.mjs';
+import { japaneseQuote, locales } from '../src/locales.mjs';
 
 const template = await readFile(new URL('../src/invitation.html', import.meta.url), 'utf8');
+const preview = process.argv.includes('--preview');
+const output = new URL(preview ? '../preview/' : '../dist/', import.meta.url);
 const codes = Object.keys(locales);
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escape = text => text.replace(/[&<>"]/g, char => entities[char]);
@@ -51,6 +53,8 @@ function render(code, join) {
     fallbackSrc: escape(fallback?.src ?? ''),
     fallbackAlt: escape(fallback?.alt ?? ''),
     fallbackCaption: escape(fallback?.title ?? ''),
+    japaneseOriginalFirst: escape(japaneseQuote[0]),
+    japaneseOriginalSecond: escape(japaneseQuote[1]),
     runtime,
   });
   const sections = {
@@ -58,6 +62,7 @@ function render(code, join) {
     introFonts: !join && (code === 'vi' || code === 'en'),
     fallbackPhoto: Boolean(fallback),
     fallbackEmpty: !fallback,
+    sketchPreview: preview,
   };
   return template
     .replace(/^{{#(\w+)}}\r?\n([\s\S]*?)^{{\/\1}}\r?\n/gm, (_, key, content) => sections[key] ? content : '')
@@ -67,9 +72,15 @@ function render(code, join) {
     });
 }
 
+if (preview) {
+  const dist = new URL('../dist/', import.meta.url);
+  await cp(new URL('assets/', dist), new URL('assets/', output), { recursive: true });
+  await cp(new URL('thiep-gap/', dist), new URL('thiep-gap/', output), { recursive: true });
+}
+
 for (const code of codes) {
   for (const join of [false, true]) {
-    const folder = new URL(`../dist${route(code, join)}`, import.meta.url);
+    const folder = new URL(route(code, join).slice(1), output);
     await mkdir(folder, { recursive: true });
     await writeFile(new URL('index.html', folder), render(code, join));
   }

@@ -16,9 +16,9 @@
   <link rel="modulepreload" href="/assets/bloom.js?v=5">
 {{/intro}}
   <link rel="stylesheet" href="/assets/fonts.css?v=4">
-  <link rel="stylesheet" href="/assets/site.css?v=17">
+  <link rel="stylesheet" href="/assets/site.css?v=18">
   <link rel="modulepreload" href="/assets/content.js">
-  <script type="module" src="/assets/site.js?v=10"></script>
+  <script type="module" src="/assets/site.js?v=11"></script>
   <script type="application/json" id="invitation-copy">{{runtime}}</script>
   <noscript><style>.rsvp, .gallery, [data-lazy-sketch] { display: none !important }</style></noscript>
 </head>
@@ -48,7 +48,7 @@
       <figure class="forest-copy">
         <blockquote cite="https://dl.ndl.go.jp/pid/1071527/1/23">
           <h1 id="forest-title"><span data-t="quoteFirst">{{quoteFirst}}</span><br><em data-t="quoteSecond">{{quoteSecond}}</em></h1>
-          <p class="quote-japanese" lang="ja"><span>千日の稽古を鍛とし、</span><wbr><span>萬日の稽古を錬とす。</span></p>
+          <p class="quote-japanese" lang="ja"><span>{{japaneseOriginalFirst}}</span><wbr><span>{{japaneseOriginalSecond}}</span></p>
         </blockquote>
         <figcaption class="quote-source">
           <a href="https://dl.ndl.go.jp/pid/1071527/1/23" target="_blank" rel="noopener noreferrer"><span class="quote-author">Miyamoto Musashi</span><span class="quote-separator"> · </span><span class="quote-work"><cite data-t="quoteBook">{{quoteBook}}</cite><span data-t="quotePage">{{quotePage}}</span></span></a>
@@ -133,6 +133,7 @@
 {{/fallbackEmpty}}
       </section>
     </article>
+{{#sketchPreview}}
     <figure class="kendo-sketch" id="kendo-sketch">
       <picture data-lazy-sketch>
         <source media="(prefers-reduced-motion: reduce)" data-srcset="/assets/kendo-sketch-still.svg">
@@ -140,6 +141,7 @@
       </picture>
       <noscript><img src="/assets/kendo-sketch-still.svg" alt="{{kendoSketchAlt}}" width="600" height="252" loading="lazy"></noscript>
     </figure>
+{{/sketchPreview}}
     <dialog class="rsvp-dialog" aria-labelledby="rsvp-thank-you" aria-describedby="rsvp-thank-you-message rsvp-storage-note">
       <div class="rsvp-dialog-content">
         <span class="rsvp-dialog-mark" aria-hidden="true"></span>
