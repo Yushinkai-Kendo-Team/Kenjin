@@ -12,16 +12,16 @@ export function initBloom(flower, motion) {
     atlas.fetchPriority = priority;
     if (!loading) {
       atlas.src = window.matchMedia('(max-width: 650px)').matches
-        ? '/assets/iris-bloom-frames-mobile.webp'
+        ? '/assets/iris-bloom-frames-mobile.webp?v=2'
         : '/assets/iris-bloom-frames.webp';
       loading = atlas.decode().then(() => atlas, () => null);
     }
     return loading;
   }
 
-  window.addEventListener('load', () => {
+  window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
     if (!motion.matches) load('low');
-  }, { once: true });
+  }));
 
   return async function play() {
     // Keep the invitation accessible if the connection is too slow to load the sheet.
@@ -29,7 +29,11 @@ export function initBloom(flower, motion) {
     const timeout = new Promise(resolve => { deadline = window.setTimeout(resolve, 650, null); });
     const image = await Promise.race([load('high'), timeout]);
     clearTimeout(deadline);
-    if (!image || motion.matches) return false;
+    if (!image) {
+      atlas.removeAttribute('src');
+      return false;
+    }
+    if (motion.matches) return false;
 
     const context = canvas.getContext('2d');
     if (!context) return false;

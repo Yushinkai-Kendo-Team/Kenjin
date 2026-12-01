@@ -111,13 +111,13 @@ def render_frames():
 def main():
     frames = list(render_frames())
     rows = (FRAME_COUNT + COLUMNS - 1) // COLUMNS
-    for suffix, size in (('', 328), ('-mobile', 224)):
+    for suffix, size, quality, alpha_quality in (('', 328, 78, 80), ('-mobile', 176, 68, 65)):
         sheet = Image.new('RGBA', (COLUMNS * size, rows * size))
         for index, frame in enumerate(frames):
             resized = frame.resize((size, size), Image.Resampling.LANCZOS)
             sheet.paste(resized, ((index % COLUMNS) * size, (index // COLUMNS) * size))
         path = ASSETS / f'iris-bloom-frames{suffix}.webp'
-        sheet.save(path, format='WEBP', quality=78, alpha_quality=80, method=6)
+        sheet.save(path, format='WEBP', quality=quality, alpha_quality=alpha_quality, method=6)
         print(f'{path.name}: {len(frames)} frames, {path.stat().st_size:,} bytes')
 
 

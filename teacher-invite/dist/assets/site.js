@@ -1,6 +1,6 @@
 import { invitation, photos, rsvpEndpoint } from './content.js';
-import { initSeasons } from './seasons.js';
-import { initBloom } from './bloom.js';
+import { initSeasons } from './seasons.js?v=4';
+import { initBloom } from './bloom.js?v=4';
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const forest = document.querySelector('.forest');
@@ -33,7 +33,15 @@ flower.addEventListener('click', async () => {
   }
 
   const hasFrames = animation.status === 'fulfilled' && animation.value;
-  if (!hasFrames) forest.classList.add('is-bloom-fallback');
+  if (!hasFrames) {
+    const still = flower.querySelector('.iris-bloom');
+    still.loading = 'eager';
+    still.decode().then(() => {
+      if (forest.classList.contains('is-leaving') || motion.matches) return;
+      still.hidden = false;
+      forest.classList.add('is-bloom-fallback');
+    }, () => {});
+  }
   window.setTimeout(() => {
     card.classList.add('is-revealing');
     card.hidden = false;
@@ -42,7 +50,7 @@ flower.addEventListener('click', async () => {
       showCard();
       card.classList.remove('is-revealing');
     }, 820);
-  }, hasFrames ? 160 : 520);
+  }, hasFrames ? 160 : 380);
 });
 
 function normalizeName(value) {

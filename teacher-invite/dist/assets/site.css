@@ -1,5 +1,3 @@
-@import url('./fonts.css');
-
 :root {
   color-scheme: light;
   --plum: #392142;
@@ -9,9 +7,10 @@
   --line: #d6c3db;
   --paper: #fcf6f0;
   --display: 'Cormorant Garamond', Georgia, serif;
+  --intro-display: 'Cormorant Intro', var(--display);
   --serif: 'Lora', Georgia, serif;
   --sans: 'Segoe UI', system-ui, sans-serif;
-  font: 100% var(--serif);
+  font: 100% var(--sans);
   color: var(--plum);
   background: #f3eaf4;
 }
@@ -92,7 +91,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   align-items: center;
   gap: .85rem;
   color: #ead4fa;
-  font: 700 1.7rem/.8 var(--display);
+  font: 700 1.7rem/.8 var(--intro-display);
   text-shadow: 0 1px 4px #17101dd9;
 }
 .forest-brand-mark {
@@ -100,12 +99,12 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   width: 40px;
   aspect-ratio: 1;
   background-color: #caa4ea;
-  mask: url('./yushinkai-mark.png') center / contain no-repeat;
+  mask: url('./yushinkai-mark-mask.webp') center / contain no-repeat;
 }
 .forest-brand small { display: block; margin-top: .47rem; color: #dfbaf2; font: 650 .71rem/1 var(--sans); text-transform: uppercase; letter-spacing: .205em; }
 .forest-copy { position: relative; z-index: 1; margin: 0; padding-block: 1.1rem 2rem; }
 .forest-copy blockquote { margin: 0; }
-.forest-copy h1 { font-size: clamp(2.4rem, 5.15vw, 5rem); line-height: 1.1; text-shadow: 0 5px 28px #0b170cad; }
+.forest-copy h1 { font-family: var(--intro-display); font-size: clamp(2.4rem, 5.15vw, 5rem); line-height: 1.1; text-shadow: 0 5px 28px #0b170cad; }
 .forest-copy h1 em { color: #e7d2f0; }
 .quote-japanese {
   margin-top: 1.35rem;
@@ -175,8 +174,9 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 .forest[data-season="autumn"] { --flower-light: sepia(.18) saturate(.92); --leaf-light: sepia(.33) brightness(.74) saturate(.82); }
 .forest[data-season="winter"] { --flower-light: brightness(.92) saturate(.65); --leaf-light: brightness(.86) saturate(.45); }
 .iris-bloom { opacity: 0; }
-.is-bloom-fallback .iris-bud { opacity: 0; transition: opacity 420ms ease; }
-.is-bloom-fallback .iris-bloom { opacity: 1; transition: opacity 520ms ease; }
+.is-bloom-fallback .iris-bud { opacity: 0; transition: opacity 360ms ease; }
+.is-bloom-fallback .iris-bloom { animation: bloom-fallback-in 380ms ease both; }
+@keyframes bloom-fallback-in { to { opacity: 1; } }
 .forest-open:hover .forest-halo, .forest-open:focus-visible .forest-halo { opacity: 1; }
 .forest-open-label {
   z-index: 1;
@@ -211,6 +211,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   display: grid;
   align-items: center;
   justify-items: center;
+  font-family: var(--serif);
   padding: clamp(.85rem, 1.8vw, 2.5rem) clamp(.7rem, 1.65vw, 2.1rem);
   background:
     radial-gradient(ellipse at 29% 4%, #f9eee04d, transparent 64%),
@@ -446,6 +447,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   .quote-source { margin-top: .46rem; }
   .forest-open { width: clamp(218px, 74vw, 332px); align-self: center; }
   .iris { max-width: 42svh; }
+  .iris-flower { filter: var(--flower-light, brightness(1) saturate(1)); }
   .invite-shell { padding: .7rem .55rem 1.1rem; }
   .fold-card {
     grid-template-columns: minmax(0, 1fr);

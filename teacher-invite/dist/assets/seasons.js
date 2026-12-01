@@ -80,6 +80,7 @@ export function initSeasons(forest, motion) {
   return {
     bloom() {
       stopped = true;
+      weather.run(false);
       return change('spring');
     },
     stop() {
@@ -123,15 +124,15 @@ function createWeather(canvas) {
   let animation = 0;
   let lastFrame = 0;
   let changeTime = 0;
-  let width = 1;
-  let height = 1;
+  let width = 0;
+  let height = 0;
 
   function resize() {
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
     width = clientWidth;
     height = clientHeight;
-    const scale = Math.min(window.devicePixelRatio || 1, 1.25);
+    const scale = width <= 650 ? .8 : Math.min(window.devicePixelRatio || 1, 1.25);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -180,7 +181,7 @@ function createWeather(canvas) {
 
   function tick(now) {
     animation = requestAnimationFrame(tick);
-    if (lastFrame && now - lastFrame < 32) return;
+    if (!width || (lastFrame && now - lastFrame < 32)) return;
     const dt = lastFrame ? Math.min(.075, (now - lastFrame) / 1000) : 0;
     lastFrame = now;
     ctx.clearRect(0, 0, width, height);
@@ -193,7 +194,6 @@ function createWeather(canvas) {
 
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
-  resize();
 
   return {
     change(season) {
