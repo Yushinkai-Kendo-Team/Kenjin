@@ -13,6 +13,10 @@ const clientLocales = Object.fromEntries(codes.map(code => [code, {
   open: `Touch to bankai – ${locales[code].open}`,
 }]));
 const runtime = JSON.stringify(clientLocales).replace(/</g, '\\u003c');
+const brand = `<div class="page-brand">
+          <span class="page-brand-mark" aria-hidden="true"></span>
+          <span>Yushinkai <small>Kendo Team</small></span>
+        </div>`;
 
 function route(code, join) {
   const segments = [code === 'vi' ? '' : code, join ? 'join' : ''].filter(Boolean);
@@ -45,6 +49,7 @@ function render(code, join) {
     .map(([key, value]) => [key, escape(value)]));
   Object.assign(values, {
     lang: code,
+    brand,
     cardHidden: join ? '' : ' hidden',
     galleryHidden: firstPhoto ? '' : ' hidden',
     joinPath: route(code, true),

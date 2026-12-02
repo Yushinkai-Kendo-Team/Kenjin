@@ -16,9 +16,9 @@
   <link rel="modulepreload" href="/assets/bloom.js?v=5">
 {{/intro}}
   <link rel="stylesheet" href="/assets/fonts.css?v=4">
-  <link rel="stylesheet" href="/assets/site.css?v=18">
+  <link rel="stylesheet" href="/assets/site.css?v=19">
   <link rel="modulepreload" href="/assets/content.js">
-  <script type="module" src="/assets/site.js?v=12"></script>
+  <script type="module" src="/assets/site.js?v=13"></script>
   <script type="application/json" id="invitation-copy">{{runtime}}</script>
   <noscript><style>.rsvp, .gallery, [data-lazy-sketch] { display: none !important }</style></noscript>
 </head>
@@ -40,11 +40,10 @@
     <canvas class="season-weather" aria-hidden="true"></canvas>
     <div class="forest-atmosphere" aria-hidden="true"></div>
     <div class="forest-shell">
-      <div class="forest-brand">
-        <span class="forest-brand-mark" aria-hidden="true"></span>
-        <span>Yushinkai <small>Kendo Team</small></span>
-      </div>
-      {{introLanguages}}
+      <header class="page-header">
+        {{brand}}
+        {{introLanguages}}
+      </header>
       <figure class="forest-copy">
         <blockquote cite="https://dl.ndl.go.jp/pid/1071527/1/23">
           <h1 id="forest-title"><span data-t="quoteFirst">{{quoteFirst}}</span><br><em data-t="quoteSecond">{{quoteSecond}}</em></h1>
@@ -73,12 +72,12 @@
 {{/intro}}
 
   <main class="invite-shell" id="thiep"{{cardHidden}} tabindex="-1">
+    <header class="page-header invite-header">
+      {{brand}}
+      {{cardLanguages}}
+    </header>
     <article class="fold-card" aria-labelledby="invite-title">
       <section class="letter-pane">
-        <div class="letter-header">
-          <img class="letter-logo" src="/assets/yushinkai-logo.png?v=2" alt="Yushinkai Kendo Team" width="147" height="64" loading="lazy">
-          {{cardLanguages}}
-        </div>
         <h1 id="invite-title" tabindex="-1" data-t="greeting">{{greeting}}</h1>
         <div class="invite-copy">
           <p data-t="thanks">{{thanks}}</p>

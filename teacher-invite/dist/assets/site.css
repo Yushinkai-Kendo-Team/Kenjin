@@ -11,6 +11,9 @@
   --intro-display: 'Cormorant Intro', var(--display);
   --serif: 'Lora', Georgia, serif;
   --sans: 'Segoe UI', system-ui, sans-serif;
+  --page-header-width: min(calc(100vw - 8rem), 1210px);
+  --page-header-top: clamp(1.55rem, 5vh, 3.3rem);
+  --page-header-height: 44px;
   font: 100% var(--sans);
   color: var(--plum);
   background: #f3eaf4;
@@ -50,11 +53,36 @@ h1, h2, h3 { margin: 0; font-family: var(--display); line-height: 1; }
 h1, h2 { letter-spacing: -.03em; }
 h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 
-.language-switch { position: relative; flex: none; z-index: 3; }
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  z-index: 3;
+  text-align: left;
+}
+.page-brand {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  color: var(--plum);
+  font: 700 1.7rem/.8 var(--intro-display);
+}
+.page-brand-mark {
+  flex: none;
+  width: 40px;
+  aspect-ratio: 1;
+  background-color: #8248ae;
+  mask: url('./yushinkai-mark-mask.webp') center / contain no-repeat;
+}
+.page-brand small { display: block; margin-top: .47rem; color: var(--lilac-ink); font: 650 .71rem/1 var(--sans); text-transform: uppercase; letter-spacing: .205em; }
+
+.language-switch { position: relative; flex: none; }
 .language-switch summary {
   display: grid;
-  width: 44px;
-  height: 44px;
+  width: var(--page-header-height);
+  height: var(--page-header-height);
   place-items: center;
   list-style: none;
   cursor: pointer;
@@ -144,7 +172,7 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
 }
 .forest-shell {
   position: relative;
-  width: min(calc(100% - 8rem), 1210px);
+  width: var(--page-header-width);
   min-height: 100svh;
   margin-inline: auto;
   padding-block: 6.6rem 4rem;
@@ -152,30 +180,14 @@ h1 em, h2 em { font-weight: 600; color: var(--lilac-ink); }
   grid-template-columns: 1.06fr .94fr;
   place-items: center stretch;
 }
-.forest-brand {
-  position: absolute;
-  top: clamp(1.55rem, 5vh, 3.3rem);
-  left: 0;
-  display: flex;
-  align-items: center;
-  gap: .85rem;
-  color: #ead4fa;
-  font: 700 1.7rem/.8 var(--intro-display);
-  text-shadow: 0 1px 4px #17101dd9;
-}
-.forest-brand-mark {
-  flex: none;
-  width: 40px;
-  aspect-ratio: 1;
-  background-color: #caa4ea;
-  mask: url('./yushinkai-mark-mask.webp') center / contain no-repeat;
-}
-.forest-brand small { display: block; margin-top: .47rem; color: #dfbaf2; font: 650 .71rem/1 var(--sans); text-transform: uppercase; letter-spacing: .205em; }
-.forest-shell > .language-switch { position: absolute; top: clamp(1.55rem, 5vh, 3.3rem); right: 0; }
-.forest-shell > .language-switch summary { border-color: #ecdff293; background: #24252bcc; }
-.forest-shell > .language-switch[open] summary,
-.forest-shell > .language-switch summary:hover { background: #3c2c46; }
-.forest-shell > .language-switch summary:focus-visible { outline-color: #eed5f7; }
+.forest .page-header { position: absolute; inset: var(--page-header-top) 0 auto; }
+.forest .page-brand { color: #ead4fa; text-shadow: 0 1px 4px #17101dd9; }
+.forest .page-brand-mark { background-color: #caa4ea; }
+.forest .page-brand small { color: #dfbaf2; }
+.forest .language-switch summary { border-color: #ecdff293; background: #24252bcc; }
+.forest .language-switch[open] summary,
+.forest .language-switch summary:hover { background: #3c2c46; }
+.forest .language-switch summary:focus-visible { outline-color: #eed5f7; }
 .forest-copy { position: relative; z-index: 1; margin: 0; padding-block: 1.1rem 2rem; }
 .forest-copy blockquote { margin: 0; }
 .forest-copy h1 { font-family: var(--intro-display); font-size: clamp(2.4rem, 5.15vw, 5rem); line-height: 1.1; text-shadow: 0 5px 28px #0b170cad; }
@@ -328,8 +340,8 @@ html:lang(ja) .quote-japanese { display: none; }
   --card-paper:
     var(--paper-grain) 0 0 / 288px repeat,
     url('./handbook-paper.webp') center / cover no-repeat #eee7dc;
-  --invite-top: clamp(.85rem, 1.8vw, 2.5rem);
-  --invite-bottom: var(--invite-top);
+  --invite-bottom: clamp(.85rem, 1.8vw, 2.5rem);
+  --invite-header-gap: clamp(.95rem, 2vw, 1.55rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -337,11 +349,12 @@ html:lang(ja) .quote-japanese { display: none; }
   background: #dbcec6;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: minmax(calc(100svh - var(--invite-top) - var(--invite-bottom)), auto) auto;
+  grid-template-rows: auto minmax(calc(100svh - var(--page-header-top) - var(--page-header-height) - var(--invite-header-gap) - var(--invite-bottom)), auto) auto;
   align-items: center;
   justify-items: center;
-  padding: var(--invite-top) clamp(.7rem, 1.65vw, 2.1rem) var(--invite-bottom);
+  padding: var(--page-header-top) clamp(.7rem, 1.65vw, 2.1rem) var(--invite-bottom);
 }
+.invite-header { width: min(100%, var(--page-header-width)); margin-bottom: var(--invite-header-gap); }
 .invite-shell::after {
   content: '';
   position: absolute;
@@ -424,8 +437,6 @@ html:lang(ja) .quote-japanese { display: none; }
   background: url('./handbook-iris-complete.webp') right 2px bottom .38rem / clamp(71px, 14.5%, 90px) auto no-repeat;
   opacity: .46;
 }
-.letter-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
-.letter-logo { width: 113px; height: auto; }
 .letter-pane h1 { font-size: clamp(2.04rem, 2.8vw, 2.68rem); line-height: 1.02; text-wrap: pretty; }
 :is(:root:lang(ja), :root:lang(ko)) .letter-pane h1 { line-height: 1.28; }
 .invite-copy { margin-top: 1rem; font-size: clamp(1rem, 1.295vw, 1.08rem); line-height: 1.66; color: var(--muted); }
@@ -600,7 +611,7 @@ html:lang(ja) .quote-japanese { display: none; }
 .static-photo figcaption { margin-top: .5rem; }
 
 @media (max-width: 880px) {
-  .forest-shell { width: calc(100% - 4.2rem); }
+  :root { --page-header-width: calc(100vw - 4.2rem); }
   .fold-card { grid-template-columns: minmax(0, .89fr) minmax(0, 1.11fr); }
   .letter-pane::before { background-size: 52px auto; background-position: right .42rem top .78rem; }
 }
@@ -624,26 +635,24 @@ html:lang(ja) .quote-japanese { display: none; }
     align-content: center;
     padding-block: clamp(1.6rem, 2.6vw, 2.75rem);
   }
-  .letter-header { margin-bottom: 1.02rem; }
   .photo-pane h2 { margin-bottom: clamp(.9rem, 1.3vw, 1.13rem); }
 }
 
 @media (max-width: 650px) {
+  :root { --page-header-width: calc(100vw - 2rem); --page-header-top: clamp(.8rem, 2.4svh, 1.15rem); }
   .forest { overflow-x: hidden; }
   .forest-backdrop img { object-position: 59% center; }
   .forest-atmosphere { background: linear-gradient(180deg, #111a15a8, #141d1727 57%, #121b1666 87%), linear-gradient(90deg, #11191557, #272b2426); }
   .forest-shell {
-    width: calc(100% - 2rem);
     min-height: 100svh;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     padding-block: clamp(5.05rem, 14vh, 7rem) 1.45rem;
     text-align: center;
   }
-  .forest-brand { top: clamp(.8rem, 2.4svh, 1.15rem); left: .15rem; gap: .55rem; text-align: left; font-size: 1.32rem; }
-  .forest-shell > .language-switch { top: clamp(.8rem, 2.4svh, 1.15rem); right: .15rem; }
-  .forest-brand small { font-size: .63rem; }
-  .forest-brand-mark { width: 32px; }
+  .page-brand { gap: .55rem; font-size: 1.32rem; }
+  .page-brand small { font-size: .63rem; }
+  .page-brand-mark { width: 32px; }
   .forest-copy { padding: .45rem 0 .7rem; }
   .forest-copy h1 { font-size: clamp(2rem, 8.5vw, 3.8rem); }
   :root:lang(en) .forest-copy h1 { font-size: clamp(1.7rem, 8.5vw, 3.55rem); }
@@ -653,7 +662,7 @@ html:lang(ja) .quote-japanese { display: none; }
   .forest-open { width: clamp(218px, 74vw, 332px); align-self: center; }
   .iris { max-width: 42svh; }
   .iris-flower { filter: var(--flower-light); }
-  .invite-shell { --invite-top: .7rem; --invite-bottom: 1.1rem; --paper-brush: url('./handbook-brush-mobile.webp'); padding-inline: .55rem; }
+  .invite-shell { --invite-bottom: 1.1rem; --paper-brush: url('./handbook-brush-mobile.webp'); padding-inline: .55rem; }
   .kendo-sketch { width: calc(100% - .4rem); }
   .fold-card {
     grid-template-columns: minmax(0, 1fr);
@@ -672,8 +681,6 @@ html:lang(ja) .quote-japanese { display: none; }
     box-shadow: 0 3px 8px #4d354e26;
   }
   .letter-pane::after, .photo-pane::after { content: ''; }
-  .letter-header { margin-bottom: 1.15rem; }
-  .letter-logo { width: 106px; }
   .letter-pane h1 { font-size: clamp(2.04rem, 7.8vw, 2.68rem); }
   .photo-pane h2 { font-size: clamp(2rem, 7.5vw, 3.05rem); }
   .photo-pane::before { background-size: 176px auto; background-position: right -43px top -80px; }

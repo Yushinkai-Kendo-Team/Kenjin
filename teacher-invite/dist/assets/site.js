@@ -392,7 +392,7 @@ function applyLanguage(code) {
     summary.setAttribute('aria-label', `${copy.language} · ${copy.name}`);
     summary.querySelector('use').setAttribute('href', selected.querySelector('use').getAttribute('href'));
   }
-  if (flower) flower.href = document.querySelector('.letter-header a[aria-current]').href;
+  if (flower) flower.href = document.querySelector('.invite-header a[aria-current]').href;
   document.documentElement.lang = code;
   translateRsvp();
   translateGallery?.();
