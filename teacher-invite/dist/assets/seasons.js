@@ -43,6 +43,7 @@ export function initSeasons(forest, motion) {
     const next = seasons[(seasons.indexOf(current) + 1) % seasons.length];
     cycleTimer = window.setTimeout(() => change(next), seasonDuration);
     loadPlate(next);
+    weather.loadButterfly();
   }
 
   async function change(season) {
@@ -115,48 +116,34 @@ const weatherStyles = {
 const autumnStarts = [[.54, .30], [.78, .16], [.89, .43], [.36, .27], [.68, .55]];
 const fallingLeaf = new Path2D('M 0 8 Q -6 4 -5 0 L -6 -3 L -4 -2 Q -4 -6 0 -9 Q 1 -6 4 -6 L 3 -4 Q 7 -2 5 1 L 6 2 Q 3 7 0 8 Z');
 const leafVein = new Path2D('M -1 10 Q 1 2 0 -7 M 0 3 L -3 0 M 0 1 L 3 -2');
-const butterflyForewing = new Path2D('M 0 1 C 1 -4 3 -9 8 -10 C 15 -12 16 -6 12 -1 C 9 2 5 3 0 2 Z');
-const butterflyHindwing = new Path2D('M 0 1 C 5 -1 10 0 10 4 C 10 8 5 10 2 7 C 1 5 0 3 0 1 Z');
-const butterflyMark = new Path2D('M 7 -6 C 10 -9 13 -8 12 -5 C 11 -2 8 -2 6 -3 Z');
-const butterflyBody = new Path2D('M 0 -3 Q -1.2 -2 -.7 3 L 0 6 L .8 3 Q 1.2 -1 0 -3 Z');
-const butterflyFlights = [
-  { phase: .7, pace: 1, size: 1, wing: '#f5e7bc', hind: '#dcb978', mark: '#977753' },
-  { phase: 2.6, pace: .84, size: .7, wing: '#e2c9eb', hind: '#bb96c9', mark: '#7a5a86' },
-];
+function drawButterfly(ctx, sprite, plant, compact, alpha, now) {
+  const time = now * .001;
+  const drift = time * 1.64 + .6;
+  const bank = Math.sin(drift + .55);
+  const x = plant.x + plant.width * (.55 + Math.cos(drift) * .34 + Math.sin(drift * 2.3) * .045);
+  const y = plant.y + plant.height * (.37 + Math.sin(drift * 1.08) * .15 + Math.sin(drift * 3) * .025);
+  const pulse = .5 + .5 * Math.cos(time * 28 + Math.sin(time * 4.1) * .62);
+  const opening = .22 + .78 * pulse ** .62;
+  const span = (compact ? 35 : 43) * (.9 + .1 * Math.sin(drift * .8));
+  const { naturalWidth: width, naturalHeight: height } = sprite;
+  const hinge = width / 2;
+  const halfSpan = span / 2;
+  const wingHeight = height * span / width;
+  const left = halfSpan * opening * (.94 - bank * .12);
+  const right = halfSpan * opening * (.94 + bank * .12);
+  const body = 6 * span / width;
 
-function drawButterflies(ctx, plant, compact, alpha, now) {
-  const count = compact ? 1 : butterflyFlights.length;
-  for (let index = 0; index < count; index++) {
-    const { phase, pace, size, wing, hind, mark } = butterflyFlights[index];
-    const path = now * .00145 * pace + phase;
-    const x = plant.x + plant.width * (.50 + Math.cos(path) * .30 + Math.sin(path * 2.4) * .045);
-    const y = plant.y + plant.height * (.42 + Math.sin(path * 1.16) * .15 + Math.sin(path * 3.2) * .032);
-    const spread = .36 + .64 * (.5 + .5 * Math.cos(now * .020 * pace + phase));
-    const scale = size * (compact ? .98 : 1);
-
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(Math.sin(path + .7) * .44);
-    ctx.scale(scale, scale);
-    ctx.globalAlpha = alpha * .95;
-    ctx.strokeStyle = '#493a46';
-    ctx.lineWidth = .65;
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.scale(side * spread, 1);
-      ctx.fillStyle = hind;
-      ctx.fill(butterflyHindwing);
-      ctx.fillStyle = wing;
-      ctx.fill(butterflyForewing);
-      ctx.stroke(butterflyForewing);
-      ctx.fillStyle = mark;
-      ctx.fill(butterflyMark);
-      ctx.restore();
-    }
-    ctx.fillStyle = '#453344';
-    ctx.fill(butterflyBody);
-    ctx.restore();
-  }
+  // Reuse the same decoded image, folding its two halves around a steady body.
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(-bank * .62);
+  ctx.globalAlpha = alpha * (.81 + .14 * pulse - .045 * bank);
+  ctx.drawImage(sprite, 0, 0, hinge, height, -left, -wingHeight / 2, left, wingHeight);
+  ctx.globalAlpha = alpha * (.81 + .14 * pulse + .045 * bank);
+  ctx.drawImage(sprite, hinge, 0, hinge, height, 0, -wingHeight / 2, right, wingHeight);
+  ctx.globalAlpha = alpha * .96;
+  ctx.drawImage(sprite, hinge - 3, 0, 6, height, -body / 2, -wingHeight / 2, body, wingHeight);
+  ctx.restore();
 }
 
 function drawFallingLeaf(ctx, x, y, size, tilt, color, alpha) {
@@ -193,7 +180,11 @@ function makeWeather(season) {
 
 function createWeather(canvas, iris) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return { change() {}, run() {} };
+  if (!ctx) return { change() {}, loadButterfly() {}, run() {} };
+
+  const butterfly = new Image();
+  butterfly.decoding = 'async';
+  butterfly.fetchPriority = 'low';
 
   let current = makeWeather('spring');
   let past;
@@ -259,7 +250,9 @@ function createWeather(canvas, iris) {
         ctx.fill();
       }
     }
-    if (season === 'spring' && plant?.width) drawButterflies(ctx, plant, width <= 650, alpha, now);
+    if (season === 'spring' && plant?.width && butterfly.complete && butterfly.naturalWidth) {
+      drawButterfly(ctx, butterfly, plant, width <= 650, alpha, now);
+    }
   }
 
   function tick(now) {
@@ -280,6 +273,9 @@ function createWeather(canvas, iris) {
   observer.observe(iris);
 
   return {
+    loadButterfly() {
+      if (!butterfly.hasAttribute('src')) butterfly.src = '/assets/spring-blue-morpho.webp';
+    },
     change(season) {
       past = current;
       current = makeWeather(season);

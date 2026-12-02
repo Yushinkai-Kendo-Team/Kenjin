@@ -438,7 +438,7 @@ window.addEventListener('popstate', () => {
 });
 
 if (forest) {
-  Promise.all([import('./seasons.js?v=8'), import('./bloom.js?v=5')])
+  Promise.all([import('./seasons.js?v=9'), import('./bloom.js?v=5')])
     .then(([seasons, bloom]) => initIntro(seasons.initSeasons, bloom.initBloom), () => {
       // The flower link still opens the invitation on a slow or interrupted connection.
     });
